@@ -786,4 +786,184 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get fileErrPassageDejaTermine =>
       'Votre louage n\'est plus dans cette file.';
+
+  @override
+  String get navAccueil => 'Accueil';
+
+  @override
+  String get navReservations => 'Réservations';
+
+  @override
+  String get navProfil => 'Profil';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String voyageurGreeting(String prenom) {
+    return 'Bonjour $prenom';
+  }
+
+  @override
+  String get voyageurGreetingNoName => 'Bonjour';
+
+  @override
+  String get searchFrom => 'De';
+
+  @override
+  String get searchTo => 'Vers';
+
+  @override
+  String get searchToAll => 'Toutes les destinations';
+
+  @override
+  String get searchSwap => 'Inverser départ et arrivée';
+
+  @override
+  String get chooseStation => 'Choisissez une station';
+
+  @override
+  String get chooseDestination => 'Choisissez une destination';
+
+  @override
+  String get seeDepartures => 'Voir les départs';
+
+  @override
+  String get myLines => 'Mes lignes';
+
+  @override
+  String get myLinesEmpty =>
+      'Les lignes que vous consultez apparaîtront ici, en direct.';
+
+  @override
+  String seatsLeftChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places restantes',
+      one: '1 place restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noLouageInQueue => 'Aucun louage en file';
+
+  @override
+  String departuresTitle(String station) {
+    return 'Départs · $station';
+  }
+
+  @override
+  String departuresSummary(int count, String ville) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes depuis $ville.',
+      one: '1 ligne depuis $ville.',
+    );
+    return '$_temp0 Seul le louage en tête se remplit.';
+  }
+
+  @override
+  String get departuresEmptyTitle => 'Aucune ligne';
+
+  @override
+  String get departuresEmptyMessage =>
+      'Aucune ligne active ne part de cette station vers cette destination pour le moment.';
+
+  @override
+  String estimatedDepartureAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'Départ estimé ⁦$heureString⁩';
+  }
+
+  @override
+  String get estimatedDepartureUnknown => 'Départ estimé ⁦—⁩';
+
+  @override
+  String moreInQueue(int count) {
+    return '⁦+$count⁩ en file';
+  }
+
+  @override
+  String etaTime(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String etaIn(int minutes) {
+    return 'dans ~⁦$minutes⁩ min';
+  }
+
+  @override
+  String get etaImminent => 'Départ imminent';
+
+  @override
+  String get etaNoData => 'Pas encore assez de données';
+
+  @override
+  String get freeSeatsLabel => 'Places libres';
+
+  @override
+  String get nextInQueue => 'Ensuite dans la file';
+
+  @override
+  String get nextInQueueEmpty => 'Aucun autre louage en attente.';
+
+  @override
+  String get queueEmptyMessage =>
+      'Les louages apparaîtront ici dès qu\'un chauffeur rejoint la file.';
+
+  @override
+  String reserveSeat(String tarif) {
+    return 'Réserver une place · $tarif';
+  }
+
+  @override
+  String get reserveDisabledComplet =>
+      'Ce louage est complet. Le suivant prend la tête dès son départ.';
+
+  @override
+  String get reserveDisabledNoHead =>
+      'Aucun louage ne se remplit sur cette ligne pour le moment.';
+
+  @override
+  String get reserveDisabledOffline =>
+      'Pas de connexion : vous pourrez réserver dès le retour du réseau.';
+
+  @override
+  String get reserveTitle => 'Réserver une place';
+
+  @override
+  String get lineNotFound => 'Cette ligne n\'est plus active.';
+
+  @override
+  String get voyageurOfflineBanner =>
+      'Pas de connexion. Les places affichées peuvent être anciennes.';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String villeNom(String ville) {
+    String _temp0 = intl.Intl.selectLogic(ville, {
+      'Tunis': 'Tunis',
+      'Sousse': 'Sousse',
+      'Sfax': 'Sfax',
+      'Nabeul': 'Nabeul',
+      'Bizerte': 'Bizerte',
+      'Monastir': 'Monastir',
+      'Mahdia': 'Mahdia',
+      'Kairouan': 'Kairouan',
+      'Gafsa': 'Gafsa',
+      'other': '$ville',
+    });
+    return '$_temp0';
+  }
 }

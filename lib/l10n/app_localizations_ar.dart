@@ -773,4 +773,186 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fileErrPassageDejaTermine => 'لواجك لم يعد في هذا الطابور.';
+
+  @override
+  String get navAccueil => 'الرئيسية';
+
+  @override
+  String get navReservations => 'الحجوزات';
+
+  @override
+  String get navProfil => 'حسابي';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String voyageurGreeting(String prenom) {
+    return 'مرحبًا $prenom';
+  }
+
+  @override
+  String get voyageurGreetingNoName => 'مرحبًا';
+
+  @override
+  String get searchFrom => 'من';
+
+  @override
+  String get searchTo => 'إلى';
+
+  @override
+  String get searchToAll => 'كل الوجهات';
+
+  @override
+  String get searchSwap => 'تبديل الانطلاق والوصول';
+
+  @override
+  String get chooseStation => 'اختر محطة';
+
+  @override
+  String get chooseDestination => 'اختر وجهة';
+
+  @override
+  String get seeDepartures => 'عرض الانطلاقات';
+
+  @override
+  String get myLines => 'خطوطي';
+
+  @override
+  String get myLinesEmpty => 'ستظهر هنا الخطوط التي تتابعها، مباشرة.';
+
+  @override
+  String seatsLeftChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مقعدًا متبقيًا',
+      few: '$count مقاعد متبقية',
+      two: 'مقعدان متبقيان',
+      one: 'مقعد واحد متبقٍّ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noLouageInQueue => 'لا يوجد لواج في الطابور';
+
+  @override
+  String departuresTitle(String station) {
+    return 'الانطلاقات · $station';
+  }
+
+  @override
+  String departuresSummary(int count, String ville) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطًا من $ville.',
+      few: '$count خطوط من $ville.',
+      two: 'خطان من $ville.',
+      one: 'خط واحد من $ville.',
+    );
+    return '$_temp0 وحده اللواج في رأس الطابور يمتلئ.';
+  }
+
+  @override
+  String get departuresEmptyTitle => 'لا توجد خطوط';
+
+  @override
+  String get departuresEmptyMessage =>
+      'لا يوجد حاليًا خط نشط من هذه المحطة نحو هذه الوجهة.';
+
+  @override
+  String estimatedDepartureAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'الانطلاق المتوقع ⁦$heureString⁩';
+  }
+
+  @override
+  String get estimatedDepartureUnknown => 'الانطلاق المتوقع ⁦—⁩';
+
+  @override
+  String moreInQueue(int count) {
+    return '⁦+$count⁩ في الطابور';
+  }
+
+  @override
+  String etaTime(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String etaIn(int minutes) {
+    return 'بعد ~⁦$minutes⁩ دق';
+  }
+
+  @override
+  String get etaImminent => 'انطلاق وشيك';
+
+  @override
+  String get etaNoData => 'لا توجد بيانات كافية بعد';
+
+  @override
+  String get freeSeatsLabel => 'مقاعد شاغرة';
+
+  @override
+  String get nextInQueue => 'التالي في الطابور';
+
+  @override
+  String get nextInQueueEmpty => 'لا يوجد لواج آخر في الانتظار.';
+
+  @override
+  String get queueEmptyMessage =>
+      'ستظهر اللواجات هنا بمجرد انضمام سائق إلى الطابور.';
+
+  @override
+  String reserveSeat(String tarif) {
+    return 'احجز مقعدًا · ⁦$tarif⁩';
+  }
+
+  @override
+  String get reserveDisabledComplet =>
+      'هذا اللواج ممتلئ. يتقدّم اللواج التالي إلى رأس الطابور فور انطلاقه.';
+
+  @override
+  String get reserveDisabledNoHead => 'لا يوجد لواج يمتلئ على هذا الخط حاليًا.';
+
+  @override
+  String get reserveDisabledOffline =>
+      'لا يوجد اتصال: يمكنك الحجز فور عودة الشبكة.';
+
+  @override
+  String get reserveTitle => 'حجز مقعد';
+
+  @override
+  String get lineNotFound => 'هذا الخط لم يعد نشطًا.';
+
+  @override
+  String get voyageurOfflineBanner =>
+      'لا يوجد اتصال. قد تكون المقاعد المعروضة قديمة.';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String villeNom(String ville) {
+    String _temp0 = intl.Intl.selectLogic(ville, {
+      'Tunis': 'تونس',
+      'Sousse': 'سوسة',
+      'Sfax': 'صفاقس',
+      'Nabeul': 'نابل',
+      'Bizerte': 'بنزرت',
+      'Monastir': 'المنستير',
+      'Mahdia': 'المهدية',
+      'Kairouan': 'القيروان',
+      'Gafsa': 'قفصة',
+      'other': '$ville',
+    });
+    return '$_temp0';
+  }
 }

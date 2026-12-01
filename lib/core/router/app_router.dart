@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/admin/presentation/admin_home_screen.dart';
 import '../../features/agent/presentation/agent_home_screen.dart';
@@ -14,7 +15,12 @@ import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/chauffeur/presentation/chauffeur_home_screen.dart';
 import '../../features/chauffeur/presentation/chauffeur_placeholder_screen.dart';
 import '../../features/chauffeur/presentation/scanner_screen.dart';
+import '../../features/voyageur/presentation/departs_screen.dart';
+import '../../features/voyageur/presentation/file_ligne_screen.dart';
 import '../../features/voyageur/presentation/voyageur_home_screen.dart';
+import '../../features/voyageur/presentation/voyageur_profil_screen.dart';
+import '../../features/voyageur/presentation/voyageur_shell.dart';
+import '../../features/voyageur/presentation/widgets/voyageur_widgets.dart';
 import '../dev/dev_gallery_screen.dart';
 
 abstract final class AppRoutes {
@@ -30,6 +36,26 @@ abstract final class AppRoutes {
   /// Placeholders: C1 "Mes départs", C4 "Scanner une réservation" (Step 3e).
   static const chauffeurDeparts = '/chauffeur/departs';
   static const chauffeurScanReservation = '/chauffeur/scanner-reservation';
+
+  /// Voyageur tabs (bottom navigation): B2 Accueil, Réservations, Profil.
+  static const voyageurReservations = '/voyageur/reservations';
+  static const voyageurProfil = '/voyageur/profil';
+
+  /// Placeholder (bell of B2).
+  static const voyageurNotifications = '/voyageur/notifications';
+
+  /// B3 — departures of a station, optionally towards one city.
+  static String voyageurDeparts(String stationId, {String? vers}) => Uri(
+    path: '/voyageur/departs/$stationId',
+    queryParameters: vers == null ? null : {'vers': vers},
+  ).toString();
+
+  /// B4 — one line's queue.
+  static String voyageurLigne(String ligneId) => '/voyageur/ligne/$ligneId';
+
+  /// Reservation (placeholder until Step 3d).
+  static String voyageurReserver(String ligneId) =>
+      '/voyageur/ligne/$ligneId/reserver';
 
   /// Widget gallery, registered in debug builds only.
   static const devGallery = '/dev/gallery';
@@ -69,7 +95,10 @@ String? redirectFor(
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final session = ref.watch(authSessionProvider);
+  // B3 / B4 / placeholders open above the voyageur bottom bar.
+  final rootKey = GlobalKey<NavigatorState>();
   final router = GoRouter(
+    navigatorKey: rootKey,
     initialLocation: AppRoutes.splash,
     refreshListenable: session,
     redirect: (context, state) =>
@@ -102,9 +131,72 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.changePassword,
         builder: (context, state) => const ChangePasswordScreen(),
       ),
-      GoRoute(
-        path: UserRole.voyageur.homePath,
-        builder: (context, state) => const VoyageurHomeScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => VoyageurShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: UserRole.voyageur.homePath,
+                builder: (context, state) => const VoyageurHomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'notifications',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => VoyageurPlaceholderScreen(
+                      title: (l10n) => l10n.notifications,
+                      icon: Icons.notifications_none,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'departs/:stationId',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => DepartsScreen(
+                      stationId: state.pathParameters['stationId']!,
+                      vers: state.uri.queryParameters['vers'],
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'ligne/:ligneId',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => FileLigneScreen(
+                      ligneId: state.pathParameters['ligneId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'reserver',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => VoyageurPlaceholderScreen(
+                          title: (l10n) => l10n.reserveTitle,
+                          icon: Icons.event_seat_outlined,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.voyageurReservations,
+                builder: (context, state) => VoyageurPlaceholderScreen(
+                  title: (l10n) => l10n.navReservations,
+                  icon: Icons.confirmation_number_outlined,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.voyageurProfil,
+                builder: (context, state) => const VoyageurProfilScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: UserRole.chauffeur.homePath,

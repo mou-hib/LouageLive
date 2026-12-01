@@ -271,6 +271,12 @@ abstract final class LLSize {
   /// Grab handle of a bottom sheet.
   static const double sheetHandleW = 40;
   static const double sheetHandleH = 4;
+
+  /// Loading placeholders of the voyageur screens: B2 search card, a line
+  /// card (B2 / B3), the head-of-queue hero (B4).
+  static const double skeletonSearch = 220;
+  static const double skeletonLine = 132;
+  static const double skeletonHero = 320;
 }
 
 /// Durations are functions of the context: they drop to zero when the

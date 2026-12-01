@@ -166,6 +166,28 @@ void main() {
       );
     });
 
+    test('voyageur tabs, B3 and B4 are voyageur-only sub-pages', () {
+      for (final path in [
+        '/voyageur/reservations',
+        '/voyageur/profil',
+        '/voyageur/notifications',
+        '/voyageur/departs/s1?vers=Sousse',
+        '/voyageur/ligne/g1',
+        '/voyageur/ligne/g1/reserver',
+      ]) {
+        expect(
+          redirectFor(AuthStatus.signedIn, UserRole.voyageur, path),
+          isNull,
+          reason: path,
+        );
+        expect(
+          redirectFor(AuthStatus.signedIn, UserRole.chauffeur, path),
+          '/chauffeur',
+          reason: path,
+        );
+      }
+    });
+
     test('profile error goes to the error screen, never a role home', () {
       expect(
         redirectFor(AuthStatus.profileError, null, '/voyageur'),

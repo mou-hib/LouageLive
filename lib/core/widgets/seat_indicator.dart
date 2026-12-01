@@ -3,7 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 
-enum SeatIndicatorSize { list, large }
+enum SeatIndicatorSize {
+  list,
+  large,
+
+  /// [large] dots with the 64px board count (B4 head of queue).
+  hero,
+}
 
 /// How full a louage is, by seats left.
 enum SeatLevel {
@@ -43,7 +49,7 @@ class SeatIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = LLColors.of(context);
-    final large = size == SeatIndicatorSize.large;
+    final large = size != SeatIndicatorSize.list;
     final filled = occupied.clamp(0, capacity);
     final level = SeatLevel.of(filled, capacity);
     final perRow = (capacity / 2).ceil();
@@ -87,9 +93,11 @@ class SeatIndicator extends StatelessWidget {
       SeatLevel.few => c.seatFew,
       SeatLevel.open => c.ink,
     };
-    final countStyle = (large ? LLText.boardLg : LLText.label).copyWith(
-      color: countColor,
-    );
+    final countStyle = switch (size) {
+      SeatIndicatorSize.list => LLText.label,
+      SeatIndicatorSize.large => LLText.boardLg,
+      SeatIndicatorSize.hero => LLText.boardXl,
+    }.copyWith(color: countColor);
 
     return Semantics(
       label: AppLocalizations.of(context).seatsOccupiedA11y(filled, capacity),
@@ -107,14 +115,22 @@ class SeatIndicator extends StatelessWidget {
               ],
             ),
             SizedBox(width: large ? LLSpace.s16 : LLSpace.s8),
-            AnimatedDefaultTextStyle(
-              duration: duration,
-              style: countStyle,
-              // Numbers stay LTR so "6/8" never reads "8/6" in Arabic.
-              child: Text(
-                '$filled/$capacity',
-                key: const ValueKey('seat-count'),
-                textDirection: TextDirection.ltr,
+            Flexible(
+              // The 64px hero count shrinks rather than overflow on a
+              // narrow phone; the other sizes always fit.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: AnimatedDefaultTextStyle(
+                  duration: duration,
+                  style: countStyle,
+                  // Numbers stay LTR so "6/8" never reads "8/6" in Arabic.
+                  child: Text(
+                    '$filled/$capacity',
+                    key: const ValueKey('seat-count'),
+                    textDirection: TextDirection.ltr,
+                  ),
+                ),
               ),
             ),
           ],

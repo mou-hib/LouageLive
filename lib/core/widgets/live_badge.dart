@@ -137,3 +137,53 @@ class _LiveBadgeState extends State<LiveBadge>
     );
   }
 }
+
+/// [LiveBadge] fed by a live snapshot: live while [online], [subscribed]
+/// and heard from (event, heartbeat or fetch) less than [staleAfter] ago.
+/// Re-evaluated every second, so it goes stale on its own when events stop.
+class AutoLiveBadge extends StatefulWidget {
+  const AutoLiveBadge({
+    super.key,
+    required this.online,
+    required this.subscribed,
+    required this.lastSign,
+    required this.staleAfter,
+  });
+
+  final bool online;
+  final bool subscribed;
+  final DateTime? lastSign;
+  final Duration staleAfter;
+
+  @override
+  State<AutoLiveBadge> createState() => _AutoLiveBadgeState();
+}
+
+class _AutoLiveBadgeState extends State<AutoLiveBadge> {
+  late final Timer _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final last = widget.lastSign;
+    final live =
+        widget.online &&
+        widget.subscribed &&
+        last != null &&
+        DateTime.now().difference(last) < widget.staleAfter;
+    return LiveBadge(connected: live, lastUpdate: last);
+  }
+}

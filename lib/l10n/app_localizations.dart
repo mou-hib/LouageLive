@@ -1350,6 +1350,252 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre louage n\'est plus dans cette file.'**
   String get fileErrPassageDejaTermine;
+
+  /// Voyageur : onglet du bas
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navAccueil;
+
+  /// Voyageur : onglet du bas
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get navReservations;
+
+  /// Voyageur : onglet du bas, et titre de l'écran Profil
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get navProfil;
+
+  /// B2 : cloche de la barre, et titre de l'écran provisoire
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// B2 : salutation
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {prenom}'**
+  String voyageurGreeting(String prenom);
+
+  /// B2 : salutation sans prénom
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get voyageurGreetingNoName;
+
+  /// B2 : surtitre du champ station de départ
+  ///
+  /// In fr, this message translates to:
+  /// **'De'**
+  String get searchFrom;
+
+  /// B2 : surtitre du champ ville d'arrivée
+  ///
+  /// In fr, this message translates to:
+  /// **'Vers'**
+  String get searchTo;
+
+  /// B2 : champ « Vers » sans ville choisie
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les destinations'**
+  String get searchToAll;
+
+  /// B2 : bouton d'inversion (lecteur d'écran)
+  ///
+  /// In fr, this message translates to:
+  /// **'Inverser départ et arrivée'**
+  String get searchSwap;
+
+  /// B2 : titre de la liste des stations
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une station'**
+  String get chooseStation;
+
+  /// B2 : titre de la liste des villes
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une destination'**
+  String get chooseDestination;
+
+  /// B2 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les départs'**
+  String get seeDepartures;
+
+  /// B2 : titre de la section des lignes récentes
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes lignes'**
+  String get myLines;
+
+  /// B2 : aucune ligne récente
+  ///
+  /// In fr, this message translates to:
+  /// **'Les lignes que vous consultez apparaîtront ici, en direct.'**
+  String get myLinesEmpty;
+
+  /// B2 : pastille orange quand 1 ou 2 places restent
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 place restante} other{{count} places restantes}}'**
+  String seatsLeftChip(int count);
+
+  /// B2 / B3 / B4 : ligne sans louage
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun louage en file'**
+  String get noLouageInQueue;
+
+  /// B3 : titre de la barre
+  ///
+  /// In fr, this message translates to:
+  /// **'Départs · {station}'**
+  String departuresTitle(String station);
+
+  /// B3 : phrase sous la barre
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 ligne depuis {ville}.} other{{count} lignes depuis {ville}.}} Seul le louage en tête se remplit.'**
+  String departuresSummary(int count, String ville);
+
+  /// B3 : état vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ligne'**
+  String get departuresEmptyTitle;
+
+  /// B3 : état vide, message
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ligne active ne part de cette station vers cette destination pour le moment.'**
+  String get departuresEmptyMessage;
+
+  /// B3 : pied de carte
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ estimé ⁦{heure}⁩'**
+  String estimatedDepartureAt(DateTime heure);
+
+  /// B3 : pied de carte, pas assez de données
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ estimé ⁦—⁩'**
+  String get estimatedDepartureUnknown;
+
+  /// B3 : louages derrière celui en tête
+  ///
+  /// In fr, this message translates to:
+  /// **'⁦+{count}⁩ en file'**
+  String moreInQueue(int count);
+
+  /// B4 : heure de départ estimée en grand
+  ///
+  /// In fr, this message translates to:
+  /// **'{heure}'**
+  String etaTime(DateTime heure);
+
+  /// B4 : délai avant le départ estimé
+  ///
+  /// In fr, this message translates to:
+  /// **'dans ~⁦{minutes}⁩ min'**
+  String etaIn(int minutes);
+
+  /// B4 : louage complet, départ estimé maintenant
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ imminent'**
+  String get etaImminent;
+
+  /// B4 : pas d'estimation de départ
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez de données'**
+  String get etaNoData;
+
+  /// B4 : surtitre du nombre de places libres
+  ///
+  /// In fr, this message translates to:
+  /// **'Places libres'**
+  String get freeSeatsLabel;
+
+  /// B4 : titre de la liste des louages suivants
+  ///
+  /// In fr, this message translates to:
+  /// **'Ensuite dans la file'**
+  String get nextInQueue;
+
+  /// B4 : liste des suivants vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun autre louage en attente.'**
+  String get nextInQueueEmpty;
+
+  /// B4 : file vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Les louages apparaîtront ici dès qu\'un chauffeur rejoint la file.'**
+  String get queueEmptyMessage;
+
+  /// B4 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver une place · {tarif}'**
+  String reserveSeat(String tarif);
+
+  /// B4 : bouton désactivé, louage en tête complet
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage est complet. Le suivant prend la tête dès son départ.'**
+  String get reserveDisabledComplet;
+
+  /// B4 : bouton désactivé, file vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun louage ne se remplit sur cette ligne pour le moment.'**
+  String get reserveDisabledNoHead;
+
+  /// B4 : bouton désactivé, hors connexion
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion : vous pourrez réserver dès le retour du réseau.'**
+  String get reserveDisabledOffline;
+
+  /// Écran provisoire de réservation (étape 3d)
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver une place'**
+  String get reserveTitle;
+
+  /// B4 : ligne inconnue ou désactivée
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette ligne n\'est plus active.'**
+  String get lineNotFound;
+
+  /// Écrans voyageur : bandeau hors connexion
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion. Les places affichées peuvent être anciennes.'**
+  String get voyageurOfflineBanner;
+
+  /// Profil : ligne de changement de langue
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageLabel;
+
+  /// Nom d'une ville stockée en français dans la base (repli : le nom tel quel)
+  ///
+  /// In fr, this message translates to:
+  /// **'{ville, select, Tunis{Tunis} Sousse{Sousse} Sfax{Sfax} Nabeul{Nabeul} Bizerte{Bizerte} Monastir{Monastir} Mahdia{Mahdia} Kairouan{Kairouan} Gafsa{Gafsa} other{{ville}}}'**
+  String villeNom(String ville);
 }
 
 class _AppLocalizationsDelegate

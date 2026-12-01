@@ -21,6 +21,7 @@ import 'package:louage_live/features/auth/presentation/login_screen.dart';
 import 'package:louage_live/features/auth/presentation/profile_error_screen.dart';
 import 'package:louage_live/features/auth/presentation/signup_screen.dart';
 import 'package:louage_live/features/auth/presentation/splash_screen.dart';
+import 'package:louage_live/features/voyageur/logic/voyageur_providers.dart';
 import 'package:louage_live/features/voyageur/presentation/voyageur_home_screen.dart';
 import 'package:louage_live/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +34,7 @@ import 'package:supabase_flutter/supabase_flutter.dart'
         AuthSessionMissingException;
 
 import 'support/fake_auth_repository.dart';
+import 'support/fake_voyageur_repository.dart';
 
 /// Container with a fake repository and a controllable connectivity.
 Future<ProviderContainer> _container(
@@ -46,6 +48,8 @@ Future<ProviderContainer> _container(
       sharedPreferencesProvider.overrideWithValue(prefs),
       authRepositoryProvider.overrideWithValue(repo),
       isOnlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
+      // The voyageur home (reached after A8) loads live data.
+      voyageurRepositoryProvider.overrideWithValue(FakeVoyageurRepository()),
     ],
   );
   addTearDown(container.dispose);

@@ -1596,6 +1596,228 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{ville, select, Tunis{Tunis} Sousse{Sousse} Sfax{Sfax} Nabeul{Nabeul} Bizerte{Bizerte} Monastir{Monastir} Mahdia{Mahdia} Kairouan{Kairouan} Gafsa{Gafsa} other{{ville}}}'**
   String villeNom(String ville);
+
+  /// Refus : RESERVATION_IMPOSSIBLE
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation impossible sur ce louage.'**
+  String get fileErrReservationImpossible;
+
+  /// Refus : RESERVATION_INTROUVABLE (et B6 sans réservation)
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation introuvable.'**
+  String get fileErrReservationIntrouvable;
+
+  /// Refus : ANNULATION_IMPOSSIBLE
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation ne peut plus être annulée.'**
+  String get fileErrAnnulationImpossible;
+
+  /// B5 / B6 : libellé de la plaque
+  ///
+  /// In fr, this message translates to:
+  /// **'Louage'**
+  String get rowLouage;
+
+  /// B5 : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Places occupées'**
+  String get rowPlacesOccupees;
+
+  /// B5 : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Places réservées'**
+  String get rowPlacesReservees;
+
+  /// B5 : libellé du tarif
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer au chauffeur'**
+  String get rowAPayer;
+
+  /// B6 : case de la grille
+  ///
+  /// In fr, this message translates to:
+  /// **'Places'**
+  String get ticketPlaces;
+
+  /// B6 : case de la grille
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get ticketAPayer;
+
+  /// B5 : encadré, N lu dans parametres
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre place est gardée {minutes, plural, =1{1 minute} other{{minutes} minutes}}. Passé ce délai sans être scannée, la réservation expire et la place est libérée.'**
+  String reservationHoldInfo(int minutes);
+
+  /// B5 : encadré, durée pas encore chargée
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre place est gardée quelques minutes. Passé ce délai sans être scannée, la réservation expire et la place est libérée.'**
+  String get reservationHoldInfoNoN;
+
+  /// B5 : petit texte
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement en espèces au chauffeur à l\'embarquement. Une seule réservation à la fois.'**
+  String get reservationRules;
+
+  /// B5 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer la réservation'**
+  String get confirmReservation;
+
+  /// B6 : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon ticket'**
+  String get myTicket;
+
+  /// B6 / B7 : compte à rebours (mm:ss)
+  ///
+  /// In fr, this message translates to:
+  /// **'Expire dans ⁦{time}⁩'**
+  String expiresIn(String time);
+
+  /// B6 : sous le QR
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrez ce code au chauffeur'**
+  String get showToDriver;
+
+  /// Lecteur d'écran : QR du ticket
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR de votre réservation'**
+  String get qrA11y;
+
+  /// B6 : bouton texte, et bouton de la feuille
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la réservation'**
+  String get cancelReservation;
+
+  /// B6 : titre de la feuille de confirmation
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la réservation ?'**
+  String get cancelSheetTitle;
+
+  /// B6 : texte de la feuille
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre place est libérée tout de suite pour un autre voyageur. Aucune pénalité : vous pourrez réserver à nouveau s\'il reste des places.'**
+  String get cancelSheetBody;
+
+  /// B6 : bouton texte de la feuille
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder ma place'**
+  String get keepMySeat;
+
+  /// B6 : bandeau quand le QR est scanné
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation confirmée par le chauffeur. Bon voyage !'**
+  String get reservationConfirmedBanner;
+
+  /// B6 : bandeau hors connexion
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion : ticket enregistré sur le téléphone, il reste valable.'**
+  String get ticketOfflineBanner;
+
+  /// B8 : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation expirée'**
+  String get reservationExpiredTitle;
+
+  /// B8 : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation annulée'**
+  String get reservationCancelledTitle;
+
+  /// B8 : message expirée
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre place n\'a pas été scannée avant ⁦{heure}⁩. Elle a été libérée.'**
+  String reservationExpiredAt(DateTime heure);
+
+  /// B8 : message annulée
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation annulée à ⁦{heure}⁩. La place a été libérée.'**
+  String reservationCancelledAt(DateTime heure);
+
+  /// B8 : titre de la carte en direct
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage a encore des places'**
+  String get sameLouageStillOpen;
+
+  /// B8 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver à nouveau'**
+  String get bookAgain;
+
+  /// B7 : section
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get sectionEnCours;
+
+  /// B7 : section
+  ///
+  /// In fr, this message translates to:
+  /// **'Passées'**
+  String get sectionPassees;
+
+  /// B7 : bouton principal ; B4 si une réservation est en cours
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le ticket'**
+  String get showTicket;
+
+  /// B7 : état vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation'**
+  String get reservationsEmptyTitle;
+
+  /// B7 : état vide, message
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservez une place depuis la file d\'une ligne : elle apparaîtra ici avec son ticket.'**
+  String get reservationsEmptyMessage;
+
+  /// B7 : bouton de l'état vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un trajet'**
+  String get searchTrip;
+
+  /// B7 : date · heure · tarif d'une réservation passée
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · ⁦{heure}⁩ · ⁦{tarif}⁩'**
+  String pastReservationMeta(DateTime date, DateTime heure, String tarif);
+
+  /// B7 : plaque · départ estimé · tarif
+  ///
+  /// In fr, this message translates to:
+  /// **'{plaque} · ⁦{eta}⁩ · ⁦{tarif}⁩'**
+  String activeReservationMeta(String plaque, String eta, String tarif);
 }
 
 class _AppLocalizationsDelegate

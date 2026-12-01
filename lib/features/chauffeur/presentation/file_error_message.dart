@@ -24,6 +24,9 @@ String fileErrorMessage(
   FileError.louageComplet => l10n.fileErrLouageComplet,
   FileError.quitterImpossibleEnTete => l10n.fileErrQuitterImpossibleEnTete,
   FileError.passageDejaTermine => l10n.fileErrPassageDejaTermine,
+  FileError.reservationImpossible => l10n.fileErrReservationImpossible,
+  FileError.reservationIntrouvable => l10n.fileErrReservationIntrouvable,
+  FileError.annulationImpossible => l10n.fileErrAnnulationImpossible,
   FileError.reseau => l10n.loginNetworkError,
   FileError.inconnue => l10n.genericError,
 };

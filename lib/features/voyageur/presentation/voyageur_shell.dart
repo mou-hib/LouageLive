@@ -1,18 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../logic/reservations.dart';
 
 /// Voyageur bottom navigation: Accueil, Réservations, Profil. Each tab
-/// keeps its own stack; B3 / B4 open above the bar.
-class VoyageurShell extends StatelessWidget {
+/// keeps its own stack; B3 to B6 open above the bar.
+class VoyageurShell extends ConsumerWidget {
   const VoyageurShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // My reservations stay live for the whole voyageur session (B4, B6,
+    // B7 read them), without rebuilding the shell.
+    ref.listen(mesReservationsProvider, (_, _) {});
     final l10n = AppLocalizations.of(context);
     final c = LLColors.of(context);
     return Scaffold(

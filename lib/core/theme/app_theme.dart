@@ -74,6 +74,11 @@ class LLColors extends ThemeExtension<LLColors> {
   static const cameraScrim = Color(0x99000000);
   static const cameraButton = Color(0x66000000);
 
+  /// QR code of a ticket (B6): always black on white, whatever the theme,
+  /// so every scanner reads it.
+  static const qrInk = Color(0xFF000000);
+  static const qrPaper = Color(0xFFFFFFFF);
+
   static const light = LLColors(
     brandRed: Color(0xFFE1251B),
     action: Color(0xFF151515),
@@ -277,6 +282,14 @@ abstract final class LLSize {
   static const double skeletonSearch = 220;
   static const double skeletonLine = 132;
   static const double skeletonHero = 320;
+
+  /// Ticket QR code (B6): side including its quiet zone.
+  static const double qr = 200;
+  static const double qrQuietZone = 10;
+
+  /// Dashed cut line of the ticket.
+  static const double dash = 6;
+  static const double dashGap = 4;
 }
 
 /// Durations are functions of the context: they drop to zero when the

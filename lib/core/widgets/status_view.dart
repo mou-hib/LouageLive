@@ -14,6 +14,7 @@ class StatusView extends StatelessWidget {
     this.tone = StatusTone.neutral,
     required this.title,
     this.message,
+    this.extra,
     this.primary,
     this.secondary,
   });
@@ -22,6 +23,9 @@ class StatusView extends StatelessWidget {
   final StatusTone tone;
   final String title;
   final String? message;
+
+  /// Shown between the message and the actions (e.g. a live card).
+  final Widget? extra;
 
   /// Usually an LLButton (primary variant).
   final Widget? primary;
@@ -67,6 +71,10 @@ class StatusView extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: LLText.bodyLg.copyWith(color: c.inkMuted),
                 ),
+              ],
+              if (extra case final extra?) ...[
+                const SizedBox(height: LLSpace.s24),
+                extra,
               ],
               if (primary case final primary?) ...[
                 const SizedBox(height: LLSpace.s32),

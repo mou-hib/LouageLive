@@ -13,6 +13,7 @@ import 'package:louage_live/features/chauffeur/logic/chauffeur_providers.dart'
     show liveStaleAfter;
 import 'package:louage_live/features/voyageur/data/voyageur_repository.dart';
 import 'package:louage_live/features/voyageur/logic/lignes_live.dart';
+import 'package:louage_live/features/voyageur/presentation/confirmer_screen.dart';
 import 'package:louage_live/features/voyageur/presentation/departs_screen.dart';
 import 'package:louage_live/features/voyageur/presentation/file_ligne_screen.dart';
 import 'package:louage_live/features/voyageur/presentation/widgets/ligne_cards.dart';
@@ -160,7 +161,7 @@ void main() {
       await pumpVoyageurApp(tester, FakeVoyageurRepository());
       await tester.tap(find.text('Réservations'));
       await tester.pumpAndSettle();
-      expect(find.text('Bientôt disponible'), findsOneWidget);
+      expect(find.text('Aucune réservation'), findsOneWidget);
       await tester.tap(find.text('Profil'));
       await tester.pumpAndSettle();
       expect(find.text('Se déconnecter'), findsOneWidget);
@@ -297,8 +298,7 @@ void main() {
       expect(find.text('Réserver une place · 12 DT'), findsOneWidget);
       await tester.tap(find.text('Réserver une place · 12 DT'));
       await tester.pumpAndSettle();
-      expect(find.text('Réserver une place'), findsOneWidget);
-      expect(find.text('Bientôt disponible'), findsOneWidget);
+      expect(find.byType(ConfirmerScreen), findsOneWidget);
     });
 
     testWidgets('opening B4 adds the line to "Mes lignes"', (tester) async {

@@ -15,8 +15,11 @@ import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/chauffeur/presentation/chauffeur_home_screen.dart';
 import '../../features/chauffeur/presentation/chauffeur_placeholder_screen.dart';
 import '../../features/chauffeur/presentation/scanner_screen.dart';
+import '../../features/voyageur/presentation/confirmer_screen.dart';
 import '../../features/voyageur/presentation/departs_screen.dart';
 import '../../features/voyageur/presentation/file_ligne_screen.dart';
+import '../../features/voyageur/presentation/mes_reservations_screen.dart';
+import '../../features/voyageur/presentation/ticket_screen.dart';
 import '../../features/voyageur/presentation/voyageur_home_screen.dart';
 import '../../features/voyageur/presentation/voyageur_profil_screen.dart';
 import '../../features/voyageur/presentation/voyageur_shell.dart';
@@ -37,7 +40,8 @@ abstract final class AppRoutes {
   static const chauffeurDeparts = '/chauffeur/departs';
   static const chauffeurScanReservation = '/chauffeur/scanner-reservation';
 
-  /// Voyageur tabs (bottom navigation): B2 Accueil, Réservations, Profil.
+  /// Voyageur tabs (bottom navigation): B2 Accueil, B7 Réservations, Profil.
+  static const voyageurHome = '/voyageur';
   static const voyageurReservations = '/voyageur/reservations';
   static const voyageurProfil = '/voyageur/profil';
 
@@ -53,9 +57,13 @@ abstract final class AppRoutes {
   /// B4 — one line's queue.
   static String voyageurLigne(String ligneId) => '/voyageur/ligne/$ligneId';
 
-  /// Reservation (placeholder until Step 3d).
+  /// B5 — confirm a seat in the head louage of a line.
   static String voyageurReserver(String ligneId) =>
       '/voyageur/ligne/$ligneId/reserver';
+
+  /// B6 — ticket of a reservation (B8 once expired / cancelled).
+  static String voyageurTicket(String reservationId) =>
+      '/voyageur/ticket/$reservationId';
 
   /// Widget gallery, registered in debug builds only.
   static const devGallery = '/dev/gallery';
@@ -157,6 +165,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'ticket/:reservationId',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => TicketScreen(
+                      reservationId: state.pathParameters['reservationId']!,
+                    ),
+                  ),
+                  GoRoute(
                     path: 'ligne/:ligneId',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) => FileLigneScreen(
@@ -166,9 +181,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       GoRoute(
                         path: 'reserver',
                         parentNavigatorKey: rootKey,
-                        builder: (context, state) => VoyageurPlaceholderScreen(
-                          title: (l10n) => l10n.reserveTitle,
-                          icon: Icons.event_seat_outlined,
+                        builder: (context, state) => ConfirmerScreen(
+                          ligneId: state.pathParameters['ligneId']!,
                         ),
                       ),
                     ],
@@ -181,10 +195,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.voyageurReservations,
-                builder: (context, state) => VoyageurPlaceholderScreen(
-                  title: (l10n) => l10n.navReservations,
-                  icon: Icons.confirmation_number_outlined,
-                ),
+                builder: (context, state) => const MesReservationsScreen(),
               ),
             ],
           ),

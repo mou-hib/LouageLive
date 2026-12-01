@@ -49,6 +49,7 @@ dependencies:
   app_settings: ^9.0.1
   connectivity_plus: ^7.3.2
   flutter_local_notifications: ^23.0.4
+  screen_brightness: ^2.1.12
 
 dev_dependencies:
   flutter_test:

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../chauffeur/data/file_error.dart';
+import 'reservation.dart';
 import 'voyageur_models.dart';
 
 /// What the Realtime subscription of [VoyageurRepository.ecouterLignes]
@@ -43,7 +44,14 @@ class PassageModifie extends LigneSignal {
   final DateTime commitTimestamp;
 }
 
-/// Read-only data of the voyageur screens. Nothing here writes: seats and
+/// One of my `reservations` rows changed (scanned, expired, cancelled…).
+class ReservationModifiee extends LigneSignal {
+  const ReservationModifiee({required this.row});
+
+  final Map<String, dynamic> row;
+}
+
+/// Data of the voyageur screens. Nothing here writes to a table: seats and
 /// reservations only change through the RPCs (rule 1).
 class VoyageurRepository {
   VoyageurRepository(this._client);
@@ -138,11 +146,100 @@ class VoyageurRepository {
     return [for (final r in rows) ?Remplissage.fromRow(r)];
   });
 
+  /// Hold time of a reservation, in minutes (`parametres`).
+  Future<int> dureeReservationMin() => _guard(() async {
+    final row = await _client
+        .from('parametres')
+        .select('duree_expiration_reservation_min')
+        .single();
+    return switch (row['duree_expiration_reservation_min']) {
+      final int n => n,
+      final other => throw FormatException('Malformed parametres: $other'),
+    };
+  });
+
+  /// My latest reservations, newest first (RLS: only mine).
+  Future<List<Reservation>> mesReservations({int limit = 30}) =>
+      _guard(() async {
+        final id = monId;
+        if (id == null) return const [];
+        final rows = await _client
+            .from('reservations')
+            .select(Reservation.columns)
+            .eq('voyageur_id', id)
+            .order('date_creation', ascending: false)
+            .limit(limit);
+        return [for (final r in rows) Reservation.fromRow(r)];
+      });
+
+  /// Books one seat in the head louage [passageId] (`reserver_place`).
+  /// Returns the new reservation's id. The backend enforces the rules
+  /// (RESERVATION_DEJA_EN_COURS, LOUAGE_COMPLET, LOUAGE_PAS_EN_TETE…).
+  Future<String> reserverPlace(String passageId) => _guard(() async {
+    final result = await _client.rpc<dynamic>(
+      'reserver_place',
+      params: {'p_passage_id': passageId},
+    );
+    final row = result is List ? result.firstOrNull : result;
+    return switch (row) {
+      {'id': final String id} => id,
+      _ => throw FormatException('Malformed reserver_place result: $row'),
+    };
+  });
+
+  /// Cancels my pending reservation (`annuler_reservation`).
+  Future<void> annulerReservation(String reservationId) => _guard(() async {
+    await _client.rpc<dynamic>(
+      'annuler_reservation',
+      params: {'p_reservation_id': reservationId},
+    );
+  });
+
   /// Realtime changes of the `passages` of [ligneIds] (`file_attente` is a
   /// view: the subscription is on its source table). RLS lets every signed
   /// in user read passages. The channel is removed when the stream is
   /// cancelled.
-  Stream<LigneSignal> ecouterLignes(List<String> ligneIds) {
+  Stream<LigneSignal> ecouterLignes(List<String> ligneIds) => _ecouter(
+    topic: 'voyageur:lignes',
+    table: 'passages',
+    filter: ligneIds.length == 1
+        ? PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'ligne_id',
+            value: ligneIds.single,
+          )
+        : PostgresChangeFilter(
+            type: PostgresChangeFilterType.inFilter,
+            column: 'ligne_id',
+            value: ligneIds,
+          ),
+    toSignal: (p) => PassageModifie(
+      type: p.eventType,
+      row: p.eventType == PostgresChangeEvent.delete
+          ? p.oldRecord
+          : p.newRecord,
+      commitTimestamp: p.commitTimestamp,
+    ),
+  );
+
+  /// Realtime changes of my reservations [voyageurId] (RLS: only mine).
+  Stream<LigneSignal> ecouterReservations(String voyageurId) => _ecouter(
+    topic: 'voyageur:reservations',
+    table: 'reservations',
+    filter: PostgresChangeFilter(
+      type: PostgresChangeFilterType.eq,
+      column: 'voyageur_id',
+      value: voyageurId,
+    ),
+    toSignal: (p) => ReservationModifiee(row: p.newRecord),
+  );
+
+  Stream<LigneSignal> _ecouter({
+    required String topic,
+    required String table,
+    required PostgresChangeFilter filter,
+    required LigneSignal Function(PostgresChangePayload) toSignal,
+  }) {
     RealtimeChannel? channel;
     StreamSubscription<RealtimeHeartbeatStatus>? heartbeat;
     late final StreamController<LigneSignal> out;
@@ -152,31 +249,13 @@ class VoyageurRepository {
 
     out = StreamController<LigneSignal>(
       onListen: () {
-        final c = _client.channel('voyageur:lignes:${_channelSeq++}')
+        final c = _client.channel('$topic:${_channelSeq++}')
           ..onPostgresChanges(
             event: PostgresChangeEvent.all,
             schema: 'public',
-            table: 'passages',
-            filter: ligneIds.length == 1
-                ? PostgresChangeFilter(
-                    type: PostgresChangeFilterType.eq,
-                    column: 'ligne_id',
-                    value: ligneIds.single,
-                  )
-                : PostgresChangeFilter(
-                    type: PostgresChangeFilterType.inFilter,
-                    column: 'ligne_id',
-                    value: ligneIds,
-                  ),
-            callback: (p) => emit(
-              PassageModifie(
-                type: p.eventType,
-                row: p.eventType == PostgresChangeEvent.delete
-                    ? p.oldRecord
-                    : p.newRecord,
-                commitTimestamp: p.commitTimestamp,
-              ),
-            ),
+            table: table,
+            filter: filter,
+            callback: (p) => emit(toSignal(p)),
           )
           ..subscribe(
             (status, _) => emit(

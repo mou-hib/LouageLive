@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:louage_live/core/device/screen_brightness_service.dart';
 import 'package:louage_live/core/l10n/app_localizations_delegates.dart';
 import 'package:louage_live/core/l10n/locale_provider.dart';
 import 'package:louage_live/core/network/connectivity.dart';
@@ -10,6 +11,7 @@ import 'package:louage_live/core/router/app_router.dart';
 import 'package:louage_live/core/theme/app_theme.dart';
 import 'package:louage_live/features/auth/logic/auth_providers.dart';
 import 'package:louage_live/features/chauffeur/data/file_error.dart';
+import 'package:louage_live/features/voyageur/data/reservation.dart';
 import 'package:louage_live/features/voyageur/data/voyageur_models.dart';
 import 'package:louage_live/features/voyageur/data/voyageur_repository.dart';
 import 'package:louage_live/features/voyageur/logic/voyageur_providers.dart';
@@ -47,6 +49,35 @@ class FakeVoyageurRepository implements VoyageurRepository {
 
   int filesCalls = 0;
   final signals = StreamController<LigneSignal>.broadcast();
+
+  /// My reservations, newest first.
+  List<Reservation> reservations = [];
+  int dureeMin = 20;
+
+  /// When set, `reserver_place` / `annuler_reservation` fail with it.
+  FileError? reserverError;
+  FileError? annulerError;
+  final reserverCalls = <String>[];
+  final annulerCalls = <String>[];
+  int mesReservationsCalls = 0;
+
+  /// Realtime of my reservations.
+  final reservationSignals = StreamController<LigneSignal>.broadcast();
+
+  /// A Realtime change of reservation [id] (e.g. scanned, expired).
+  void changerReservation(String id, EtatReservation etat) {
+    final i = reservations.indexWhere((r) => r.id == id);
+    final now = DateTime.now().toUtc().toIso8601String();
+    final change = {
+      'id': id,
+      'etat': etat.value,
+      if (etat == EtatReservation.confirmee) 'date_confirmation': now,
+      if (etat == EtatReservation.annulee) 'date_annulation': now,
+    };
+    reservations[i] = reservations[i].avecChangement(change);
+    reservationSignals.add(ReservationModifiee(row: change));
+  }
+
   final ecouterCalls = <List<String>>[];
 
   void _maybeFail() {
@@ -127,6 +158,43 @@ class FakeVoyageurRepository implements VoyageurRepository {
         if (ligneIds.contains(r.ligneId)) r,
     ];
   }
+
+  @override
+  Future<int> dureeReservationMin() async {
+    _maybeFail();
+    return dureeMin;
+  }
+
+  @override
+  Future<List<Reservation>> mesReservations({int limit = 30}) async {
+    mesReservationsCalls++;
+    _maybeFail();
+    return [...reservations];
+  }
+
+  @override
+  Future<String> reserverPlace(String passageId) async {
+    reserverCalls.add(passageId);
+    if (reserverError case final e?) throw FileAttenteException(e);
+    final r = testReservation(id: 'r${reserverCalls.length}');
+    reservations = [r, ...reservations];
+    return r.id;
+  }
+
+  @override
+  Future<void> annulerReservation(String reservationId) async {
+    annulerCalls.add(reservationId);
+    if (annulerError case final e?) throw FileAttenteException(e);
+    final i = reservations.indexWhere((r) => r.id == reservationId);
+    reservations[i] = reservations[i].avecChangement({
+      'etat': 'ANNULEE',
+      'date_annulation': DateTime.now().toUtc().toIso8601String(),
+    });
+  }
+
+  @override
+  Stream<LigneSignal> ecouterReservations(String voyageurId) =>
+      reservationSignals.stream;
 
   @override
   Stream<LigneSignal> ecouterLignes(List<String> ligneIds) {
@@ -260,6 +328,50 @@ List<Remplissage> testHistorique() {
   ];
 }
 
+/// A reservation of 101 TU 1001 on Tunis → Sousse.
+Reservation testReservation({
+  String id = 'r1',
+  EtatReservation etat = EtatReservation.enAttente,
+  Duration expireDans = const Duration(minutes: 18),
+  DateTime? creation,
+}) {
+  final now = DateTime.now();
+  return Reservation.fromRow({
+    'id': id,
+    'code_qr': 'qr-$id',
+    'etat': etat.value,
+    'date_creation': (creation ?? now.subtract(const Duration(minutes: 2)))
+        .toUtc()
+        .toIso8601String(),
+    'date_expiration': now.add(expireDans).toUtc().toIso8601String(),
+    'date_confirmation': null,
+    'date_annulation': etat == EtatReservation.annulee
+        ? now.toUtc().toIso8601String()
+        : null,
+    'passage_id': 'p1',
+    'passages': {
+      'ligne_id': 'g1',
+      'louages': {'immatriculation': '101 TU 1001'},
+      'lignes': {
+        'ville_arrivee': 'Sousse',
+        'tarif': 12,
+        'stations': {'nom': 'Station Moncef Bey', 'ville': 'Tunis'},
+      },
+    },
+  });
+}
+
+/// Records brightness calls instead of touching the screen.
+class FakeBrightness implements ScreenBrightnessService {
+  final calls = <String>[];
+
+  @override
+  Future<void> max() async => calls.add('max');
+
+  @override
+  Future<void> restore() async => calls.add('restore');
+}
+
 /// The real app (router, auth redirect) signed in as a voyageur, at
 /// [location]. Animations are off (the live dot would never settle).
 Future<ProviderContainer> pumpVoyageurApp(
@@ -269,9 +381,12 @@ Future<ProviderContainer> pumpVoyageurApp(
   Locale locale = const Locale('fr'),
   bool online = true,
   Map<String, Object> prefs = const {},
+  FakeBrightness? brightness,
+  Size phone = const Size(360, 800),
+  bool dark = false,
 }) async {
   // A phone, not the 800×600 test default (lists build what is visible).
-  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.physicalSize = phone * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
@@ -286,6 +401,9 @@ Future<ProviderContainer> pumpVoyageurApp(
       authRepositoryProvider.overrideWithValue(auth),
       voyageurRepositoryProvider.overrideWithValue(repo),
       isOnlineProvider.overrideWith((ref) => Stream.value(online)),
+      screenBrightnessProvider.overrideWithValue(
+        brightness ?? FakeBrightness(),
+      ),
     ],
   );
   addTearDown(container.dispose);
@@ -294,7 +412,7 @@ Future<ProviderContainer> pumpVoyageurApp(
       container: container,
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
-          theme: AppTheme.light(),
+          theme: dark ? AppTheme.dark() : AppTheme.light(),
           locale: ref.watch(localeProvider),
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: appLocalizationsDelegates,

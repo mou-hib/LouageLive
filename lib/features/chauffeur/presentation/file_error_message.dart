@@ -3,12 +3,17 @@ import '../data/file_error.dart';
 
 /// User-facing text of a [FileError]. [expiration] (see
 /// [FileAttenteException.expiration]) is shown for
-/// [FileError.reservationEnAttente] when known.
+/// [FileError.reservationEnAttente] when known. [agent] words the refusals
+/// for the station agent (D1–D3) instead of the chauffeur.
 String fileErrorMessage(
   AppLocalizations l10n,
   FileError error, {
   DateTime? expiration,
+  bool agent = false,
 }) => switch (error) {
+  FileError.accesRefuse when agent => l10n.agentErrAccesRefuse,
+  FileError.passageDejaTermine when agent => l10n.agentErrPassageDejaTermine,
+  FileError.louagePasEnTete when agent => l10n.agentErrLouagePasEnTete,
   FileError.accesRefuse => l10n.fileErrAccesRefuse,
   FileError.aucunLouage => l10n.fileErrAucunLouage,
   FileError.qrStationInvalide => l10n.fileErrQrInvalide,

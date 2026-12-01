@@ -1308,4 +1308,282 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get departsVide =>
       'Aucun départ aujourd\'hui. Vos départs confirmés apparaîtront ici.';
+
+  @override
+  String agentSousTitre(String station) {
+    return 'Agent · $station';
+  }
+
+  @override
+  String get agentProfil => 'Mon profil';
+
+  @override
+  String agentFigLouages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'louages en file',
+      one: 'louage en file',
+      zero: 'louage en file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentFigReservations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'réservations actives',
+      one: 'réservation active',
+      zero: 'réservation active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentFigDeparts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'départs aujourd\'hui',
+      one: 'départ aujourd\'hui',
+      zero: 'départ aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agentDepartBloqueTitre => 'Départ bloqué';
+
+  @override
+  String agentDepartBloqueTexte(int count, DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count réservations ne sont pas scannées. La dernière expire à ⁦$heureString⁩.',
+      one: '1 réservation n\'est pas scannée. Elle expire à ⁦$heureString⁩.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agentAutoriserDepart => 'Autoriser le départ';
+
+  @override
+  String get agentFileVide => 'Aucun louage dans la file pour l\'instant.';
+
+  @override
+  String agentEtatRemplissage(int occupees, int capacite) {
+    return 'En remplissage · ⁦$occupees/$capacite⁩';
+  }
+
+  @override
+  String agentEtatComplet(int occupees, int capacite) {
+    return 'Complet · ⁦$occupees/$capacite⁩';
+  }
+
+  @override
+  String agentEtatAttente(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'En attente depuis ⁦$heureString⁩';
+  }
+
+  @override
+  String agentActionsA11y(String plate) {
+    return 'Actions pour $plate';
+  }
+
+  @override
+  String get agentCorrigerPlaces => 'Corriger les places';
+
+  @override
+  String get agentRetirer => 'Retirer de la file';
+
+  @override
+  String get agentAjouterLouage => 'Ajouter un louage à la file';
+
+  @override
+  String get agentNouveauChauffeur => 'Nouveau chauffeur';
+
+  @override
+  String get agentAucuneLigneTitre => 'Aucune ligne attribuée';
+
+  @override
+  String get agentAucuneLigneTexte =>
+      'Votre compte n\'est relié à aucune ligne active. Contactez l\'administrateur.';
+
+  @override
+  String agentAutoriserTitre(String plate) {
+    return 'Autoriser le départ de $plate ?';
+  }
+
+  @override
+  String get agentRowResaNonScannee => 'Réservation non scannée';
+
+  @override
+  String agentResaValeur(String voyageur, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places places',
+      one: '1 place',
+    );
+    return '$voyageur · $_temp0';
+  }
+
+  @override
+  String get agentRowExpireA => 'Expire à';
+
+  @override
+  String agentHeure(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String get agentRowPartA => 'Le louage part à';
+
+  @override
+  String agentAutoriserTexte(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Les $count réservations sont annulées et les voyageurs reçoivent une notification.',
+      one: 'La réservation est annulée et le voyageur reçoit une notification.',
+    );
+    return '$_temp0 Cette action ne peut pas être annulée.';
+  }
+
+  @override
+  String agentAutoriserConfirmer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Annuler les réservations et autoriser',
+      one: 'Annuler la réservation et autoriser',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentAttendreVoyageur(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Attendre les voyageurs',
+      one: 'Attendre le voyageur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentDepartAutorise(String plate) {
+    return '$plate est parti. Le louage suivant passe en tête.';
+  }
+
+  @override
+  String agentRetirerTitre(String plate) {
+    return 'Retirer $plate de la file ?';
+  }
+
+  @override
+  String get agentRowPosition => 'Position';
+
+  @override
+  String get agentRowEnsuite => 'Ensuite';
+
+  @override
+  String agentEnsuiteTete(String plate) {
+    return '$plate passe en tête';
+  }
+
+  @override
+  String agentEnsuiteAvance(String plate) {
+    return '$plate avance d\'une place';
+  }
+
+  @override
+  String get agentEnsuiteAucun => 'Aucun louage derrière';
+
+  @override
+  String get agentRowChauffeurPrevenu => 'Chauffeur prévenu';
+
+  @override
+  String agentChauffeurPrevenuOui(String nom) {
+    return 'Oui · $nom';
+  }
+
+  @override
+  String get agentChauffeurPrevenuNon => 'Non (sans compte)';
+
+  @override
+  String get agentRetirerTexte =>
+      'Le louage sort de la file tout de suite. Ses réservations non scannées sont annulées et les voyageurs reçoivent une notification.';
+
+  @override
+  String get agentGarder => 'Garder dans la file';
+
+  @override
+  String agentLouageRetire(String plate) {
+    return '$plate a été retiré de la file.';
+  }
+
+  @override
+  String get agentDansLApp => 'Dans l\'app';
+
+  @override
+  String get agentCompteSurPlace => 'Compté sur place';
+
+  @override
+  String agentCorrigerAide(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other:
+          'Comptez les voyageurs assis dans le louage. Minimum $min : $min réservations sont déjà comptées.',
+      one: 'Comptez les voyageurs assis dans le louage. Minimum 1 : une réservation est déjà comptée.',
+      zero: 'Comptez les voyageurs assis dans le louage.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentEnregistrer(int places, int capacite) {
+    return 'Enregistrer ⁦$places/$capacite⁩';
+  }
+
+  @override
+  String agentPlacesCorrigees(int places, int capacite) {
+    return 'Places corrigées : ⁦$places/$capacite⁩.';
+  }
+
+  @override
+  String get agentPlusEnTeteTitre => 'Ce louage n\'est plus en tête';
+
+  @override
+  String get agentPlusEnTeteTexte => 'Il est parti ou a été retiré de la file.';
+
+  @override
+  String get agentRetourFile => 'Retour à la file';
+
+  @override
+  String get agentErrAccesRefuse => 'Ce louage n\'est pas sur votre ligne.';
+
+  @override
+  String get agentErrPassageDejaTermine =>
+      'Ce louage n\'est plus dans la file.';
+
+  @override
+  String get agentErrLouagePasEnTete =>
+      'Ce louage n\'est pas en tête de la file.';
 }

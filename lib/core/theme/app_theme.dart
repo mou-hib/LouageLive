@@ -234,6 +234,12 @@ abstract final class LLSize {
   static const double buttonH = 56;
   static const double buttonHDriver = 72;
   static const double stepperDriver = 112;
+
+  /// Seat keys of the agent's correction screen (D2).
+  static const double stepperAgent = 80;
+
+  /// Round profile avatar in an app bar (D1).
+  static const double avatar = 36;
   static const double seatDot = 14;
   static const double stripe = 6;
   static const double appBarH = 56;

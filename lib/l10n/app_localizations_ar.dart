@@ -1306,4 +1306,276 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get departsVide => 'لا انطلاقات اليوم. ستظهر هنا انطلاقاتك المؤكدة.';
+
+  @override
+  String agentSousTitre(String station) {
+    return 'الوكيل · $station';
+  }
+
+  @override
+  String get agentProfil => 'ملفي الشخصي';
+
+  @override
+  String agentFigLouages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لواجات في الطابور',
+      one: 'لواج في الطابور',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentFigReservations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حجوزات نشطة',
+      one: 'حجز نشط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentFigDeparts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'انطلاقات اليوم',
+      one: 'انطلاق اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agentDepartBloqueTitre => 'الانطلاق معطّل';
+
+  @override
+  String agentDepartBloqueTexte(int count, DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count حجوزات لم تُمسح بعد. آخرها ينتهي على الساعة ⁦$heureString⁩.',
+      one: 'حجز واحد لم يُمسح بعد. ينتهي على الساعة ⁦$heureString⁩.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agentAutoriserDepart => 'السماح بالانطلاق';
+
+  @override
+  String get agentFileVide => 'لا يوجد أي لواج في الطابور حاليًا.';
+
+  @override
+  String agentEtatRemplissage(int occupees, int capacite) {
+    return 'قيد الامتلاء · ⁦$occupees/$capacite⁩';
+  }
+
+  @override
+  String agentEtatComplet(int occupees, int capacite) {
+    return 'ممتلئ · ⁦$occupees/$capacite⁩';
+  }
+
+  @override
+  String agentEtatAttente(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'في الانتظار منذ ⁦$heureString⁩';
+  }
+
+  @override
+  String agentActionsA11y(String plate) {
+    return 'إجراءات $plate';
+  }
+
+  @override
+  String get agentCorrigerPlaces => 'تصحيح المقاعد';
+
+  @override
+  String get agentRetirer => 'إخراج من الطابور';
+
+  @override
+  String get agentAjouterLouage => 'إضافة لواج إلى الطابور';
+
+  @override
+  String get agentNouveauChauffeur => 'سائق جديد';
+
+  @override
+  String get agentAucuneLigneTitre => 'لا يوجد خط مُسند';
+
+  @override
+  String get agentAucuneLigneTexte =>
+      'حسابك غير مرتبط بأي خط نشط. اتصل بالمسؤول.';
+
+  @override
+  String agentAutoriserTitre(String plate) {
+    return 'السماح بانطلاق $plate؟';
+  }
+
+  @override
+  String get agentRowResaNonScannee => 'حجز غير ممسوح';
+
+  @override
+  String agentResaValeur(String voyageur, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places مقاعد',
+      one: 'مقعد واحد',
+    );
+    return '$voyageur · $_temp0';
+  }
+
+  @override
+  String get agentRowExpireA => 'ينتهي على الساعة';
+
+  @override
+  String agentHeure(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String get agentRowPartA => 'ينطلق اللواج بـ';
+
+  @override
+  String agentAutoriserTexte(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تُلغى الحجوزات الـ$count ويتلقى المسافرون إشعارًا.',
+      one: 'يُلغى الحجز ويتلقى المسافر إشعارًا.',
+    );
+    return '$_temp0 لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String agentAutoriserConfirmer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إلغاء الحجوزات والسماح',
+      one: 'إلغاء الحجز والسماح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentAttendreVoyageur(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'انتظار المسافرين',
+      one: 'انتظار المسافر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentDepartAutorise(String plate) {
+    return 'انطلق $plate. يتقدّم اللواج التالي إلى رأس الطابور.';
+  }
+
+  @override
+  String agentRetirerTitre(String plate) {
+    return 'إخراج $plate من الطابور؟';
+  }
+
+  @override
+  String get agentRowPosition => 'الترتيب';
+
+  @override
+  String get agentRowEnsuite => 'بعد ذلك';
+
+  @override
+  String agentEnsuiteTete(String plate) {
+    return '$plate يصبح في رأس الطابور';
+  }
+
+  @override
+  String agentEnsuiteAvance(String plate) {
+    return '$plate يتقدّم بمرتبة';
+  }
+
+  @override
+  String get agentEnsuiteAucun => 'لا يوجد لواج خلفه';
+
+  @override
+  String get agentRowChauffeurPrevenu => 'إعلام السائق';
+
+  @override
+  String agentChauffeurPrevenuOui(String nom) {
+    return 'نعم · $nom';
+  }
+
+  @override
+  String get agentChauffeurPrevenuNon => 'لا (بدون حساب)';
+
+  @override
+  String get agentRetirerTexte =>
+      'يخرج اللواج من الطابور فورًا. تُلغى حجوزاته غير الممسوحة ويتلقى المسافرون إشعارًا.';
+
+  @override
+  String get agentGarder => 'إبقاؤه في الطابور';
+
+  @override
+  String agentLouageRetire(String plate) {
+    return 'تم إخراج $plate من الطابور.';
+  }
+
+  @override
+  String get agentDansLApp => 'في التطبيق';
+
+  @override
+  String get agentCompteSurPlace => 'العدّ في المكان';
+
+  @override
+  String agentCorrigerAide(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other:
+          'عُدّ المسافرين الجالسين في اللواج. الحد الأدنى $min: $min حجوزات محسوبة مسبقًا.',
+      one: 'عُدّ المسافرين الجالسين في اللواج. الحد الأدنى 1: حجز واحد محسوب مسبقًا.',
+      zero: 'عُدّ المسافرين الجالسين في اللواج.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agentEnregistrer(int places, int capacite) {
+    return 'حفظ ⁦$places/$capacite⁩';
+  }
+
+  @override
+  String agentPlacesCorrigees(int places, int capacite) {
+    return 'تم تصحيح المقاعد: ⁦$places/$capacite⁩.';
+  }
+
+  @override
+  String get agentPlusEnTeteTitre => 'هذا اللواج لم يعد في رأس الطابور';
+
+  @override
+  String get agentPlusEnTeteTexte => 'لقد انطلق أو أُخرج من الطابور.';
+
+  @override
+  String get agentRetourFile => 'العودة إلى الطابور';
+
+  @override
+  String get agentErrAccesRefuse => 'هذا اللواج ليس على خطّك.';
+
+  @override
+  String get agentErrPassageDejaTermine => 'هذا اللواج لم يعد في الطابور.';
+
+  @override
+  String get agentErrLouagePasEnTete => 'هذا اللواج ليس في رأس الطابور.';
 }

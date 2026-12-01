@@ -2028,6 +2028,318 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun départ aujourd\'hui. Vos départs confirmés apparaîtront ici.'**
   String get departsVide;
+
+  /// D1 : sous-titre de la barre (nom de la station)
+  ///
+  /// In fr, this message translates to:
+  /// **'Agent · {station}'**
+  String agentSousTitre(String station);
+
+  /// D1 : avatar de la barre
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get agentProfil;
+
+  /// D1 : chiffre louages en file (le nombre est affiché à part)
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{louage en file} =1{louage en file} other{louages en file}}'**
+  String agentFigLouages(int count);
+
+  /// D1 : chiffre réservations actives
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{réservation active} =1{réservation active} other{réservations actives}}'**
+  String agentFigReservations(int count);
+
+  /// D1 : chiffre départs aujourd'hui
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{départ aujourd\'hui} =1{départ aujourd\'hui} other{départs aujourd\'hui}}'**
+  String agentFigDeparts(int count);
+
+  /// D1 : titre de l'alerte (tête complète, réservation non scannée)
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ bloqué'**
+  String get agentDepartBloqueTitre;
+
+  /// D1 : texte de l'alerte départ bloqué
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 réservation n\'est pas scannée. Elle expire à ⁦{heure}⁩.} other{{count} réservations ne sont pas scannées. La dernière expire à ⁦{heure}⁩.}}'**
+  String agentDepartBloqueTexte(int count, DateTime heure);
+
+  /// D1 : bouton de l'alerte
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser le départ'**
+  String get agentAutoriserDepart;
+
+  /// D1 : file vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun louage dans la file pour l\'instant.'**
+  String get agentFileVide;
+
+  /// D1 : ligne d'état de la tête
+  ///
+  /// In fr, this message translates to:
+  /// **'En remplissage · ⁦{occupees}/{capacite}⁩'**
+  String agentEtatRemplissage(int occupees, int capacite);
+
+  /// D1 : ligne d'état de la tête complète
+  ///
+  /// In fr, this message translates to:
+  /// **'Complet · ⁦{occupees}/{capacite}⁩'**
+  String agentEtatComplet(int occupees, int capacite);
+
+  /// D1 : ligne d'état d'un louage en attente
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente depuis ⁦{heure}⁩'**
+  String agentEtatAttente(DateTime heure);
+
+  /// D1 : bouton ⋮ d'une ligne
+  ///
+  /// In fr, this message translates to:
+  /// **'Actions pour {plate}'**
+  String agentActionsA11y(String plate);
+
+  /// D1 : action (tête seulement) et titre D2
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger les places'**
+  String get agentCorrigerPlaces;
+
+  /// D1 : action ; D3 : bouton de confirmation
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la file'**
+  String get agentRetirer;
+
+  /// D1 : bouton principal (D4)
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un louage à la file'**
+  String get agentAjouterLouage;
+
+  /// D1 : bouton texte (D5)
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau chauffeur'**
+  String get agentNouveauChauffeur;
+
+  /// D1 : agent sans ligne active
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ligne attribuée'**
+  String get agentAucuneLigneTitre;
+
+  /// D1 : agent sans ligne active
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte n\'est relié à aucune ligne active. Contactez l\'administrateur.'**
+  String get agentAucuneLigneTexte;
+
+  /// Feuille autoriser le départ : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser le départ de {plate} ?'**
+  String agentAutoriserTitre(String plate);
+
+  /// Feuille autoriser : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation non scannée'**
+  String get agentRowResaNonScannee;
+
+  /// Feuille autoriser : voyageur et places
+  ///
+  /// In fr, this message translates to:
+  /// **'{voyageur} · {places, plural, =1{1 place} other{{places} places}}'**
+  String agentResaValeur(String voyageur, int places);
+
+  /// Feuille autoriser : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Expire à'**
+  String get agentRowExpireA;
+
+  /// Heure seule (HH:MM)
+  ///
+  /// In fr, this message translates to:
+  /// **'{heure}'**
+  String agentHeure(DateTime heure);
+
+  /// Feuille autoriser : places au départ (7/8)
+  ///
+  /// In fr, this message translates to:
+  /// **'Le louage part à'**
+  String get agentRowPartA;
+
+  /// Feuille autoriser : avertissement
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{La réservation est annulée et le voyageur reçoit une notification.} other{Les {count} réservations sont annulées et les voyageurs reçoivent une notification.}} Cette action ne peut pas être annulée.'**
+  String agentAutoriserTexte(int count);
+
+  /// Feuille autoriser : bouton destructif
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Annuler la réservation et autoriser} other{Annuler les réservations et autoriser}}'**
+  String agentAutoriserConfirmer(int count);
+
+  /// Feuille autoriser : bouton texte
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Attendre le voyageur} other{Attendre les voyageurs}}'**
+  String agentAttendreVoyageur(int count);
+
+  /// Snackbar après autoriser_depart
+  ///
+  /// In fr, this message translates to:
+  /// **'{plate} est parti. Le louage suivant passe en tête.'**
+  String agentDepartAutorise(String plate);
+
+  /// D3 : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {plate} de la file ?'**
+  String agentRetirerTitre(String plate);
+
+  /// D3 : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Position'**
+  String get agentRowPosition;
+
+  /// D3 : libellé (qui avance)
+  ///
+  /// In fr, this message translates to:
+  /// **'Ensuite'**
+  String get agentRowEnsuite;
+
+  /// D3 : le suivant devient la tête
+  ///
+  /// In fr, this message translates to:
+  /// **'{plate} passe en tête'**
+  String agentEnsuiteTete(String plate);
+
+  /// D3 : le suivant avance
+  ///
+  /// In fr, this message translates to:
+  /// **'{plate} avance d\'une place'**
+  String agentEnsuiteAvance(String plate);
+
+  /// D3 : dernier de la file
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun louage derrière'**
+  String get agentEnsuiteAucun;
+
+  /// D3 : libellé
+  ///
+  /// In fr, this message translates to:
+  /// **'Chauffeur prévenu'**
+  String get agentRowChauffeurPrevenu;
+
+  /// D3 : le chauffeur voit le retrait dans l'app
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui · {nom}'**
+  String agentChauffeurPrevenuOui(String nom);
+
+  /// D3 : louage sans compte chauffeur
+  ///
+  /// In fr, this message translates to:
+  /// **'Non (sans compte)'**
+  String get agentChauffeurPrevenuNon;
+
+  /// D3 : avertissement
+  ///
+  /// In fr, this message translates to:
+  /// **'Le louage sort de la file tout de suite. Ses réservations non scannées sont annulées et les voyageurs reçoivent une notification.'**
+  String get agentRetirerTexte;
+
+  /// D3 : bouton texte
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder dans la file'**
+  String get agentGarder;
+
+  /// Snackbar après retirer_louage
+  ///
+  /// In fr, this message translates to:
+  /// **'{plate} a été retiré de la file.'**
+  String agentLouageRetire(String plate);
+
+  /// D2 : chiffre actuel (majuscules en FR)
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans l\'app'**
+  String get agentDansLApp;
+
+  /// D2 : chiffre saisi (majuscules en FR)
+  ///
+  /// In fr, this message translates to:
+  /// **'Compté sur place'**
+  String get agentCompteSurPlace;
+
+  /// D2 : aide sous le compteur
+  ///
+  /// In fr, this message translates to:
+  /// **'{min, plural, =0{Comptez les voyageurs assis dans le louage.} =1{Comptez les voyageurs assis dans le louage. Minimum 1 : une réservation est déjà comptée.} other{Comptez les voyageurs assis dans le louage. Minimum {min} : {min} réservations sont déjà comptées.}}'**
+  String agentCorrigerAide(int min);
+
+  /// D2 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer ⁦{places}/{capacite}⁩'**
+  String agentEnregistrer(int places, int capacite);
+
+  /// Snackbar après corriger_places
+  ///
+  /// In fr, this message translates to:
+  /// **'Places corrigées : ⁦{places}/{capacite}⁩.'**
+  String agentPlacesCorrigees(int places, int capacite);
+
+  /// D2 : la tête a changé
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage n\'est plus en tête'**
+  String get agentPlusEnTeteTitre;
+
+  /// D2 : la tête a changé
+  ///
+  /// In fr, this message translates to:
+  /// **'Il est parti ou a été retiré de la file.'**
+  String get agentPlusEnTeteTexte;
+
+  /// D2 : bouton
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la file'**
+  String get agentRetourFile;
+
+  /// Refus agent : ACCES_REFUSE
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage n\'est pas sur votre ligne.'**
+  String get agentErrAccesRefuse;
+
+  /// Refus agent : PASSAGE_DEJA_TERMINE
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage n\'est plus dans la file.'**
+  String get agentErrPassageDejaTermine;
+
+  /// Refus agent : LOUAGE_PAS_EN_TETE
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce louage n\'est pas en tête de la file.'**
+  String get agentErrLouagePasEnTete;
 }
 
 class _AppLocalizationsDelegate

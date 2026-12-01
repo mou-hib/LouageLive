@@ -18,7 +18,7 @@ import '../logic/chauffeur_providers.dart';
 import 'chauffeur_home_screen.dart';
 import 'file_error_message.dart';
 import 'widgets/chauffeur_scaffold.dart';
-import 'widgets/label_value_row.dart';
+import '../../../core/widgets/label_value_row.dart';
 
 /// C6 — my louage is full (COMPLET).
 ///

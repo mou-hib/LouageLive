@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 
-/// Driver seat counter: two 112px keys, −1 (outlined) on the start side and
-/// +1 (action) on the end side, the value between them. One tap = one step
-/// with a haptic tick; no long-press auto-repeat (on purpose: a driver
-/// counts passengers one by one).
+/// Seat counter: two square keys (112px for the driver, [keySize] otherwise),
+/// −1 (outlined) on the start side and +1 (action) on the end side, the
+/// value (or [center]) between them. One tap = one step with a haptic tick;
+/// no long-press auto-repeat (on purpose: seats are counted one by one).
 class SeatStepper extends StatelessWidget {
   const SeatStepper({
     super.key,
@@ -16,6 +16,8 @@ class SeatStepper extends StatelessWidget {
     required this.max,
     required this.onChanged,
     this.valueStyle,
+    this.keySize = LLSize.stepperDriver,
+    this.center,
   });
 
   final int value;
@@ -28,6 +30,13 @@ class SeatStepper extends StatelessWidget {
   /// Style of the value between the keys (default [LLText.boardXl]). It is
   /// scaled down if it would not fit between the two keys.
   final TextStyle? valueStyle;
+
+  /// Side of each key.
+  final double keySize;
+
+  /// Shown between the keys instead of the value (e.g. a SeatIndicator).
+  /// The value is still announced to screen readers.
+  final Widget? center;
 
   void _step(int delta) {
     HapticFeedback.lightImpact();
@@ -47,6 +56,7 @@ class SeatStepper extends StatelessWidget {
           key: const ValueKey('seat-stepper-minus'),
           label: '−1',
           semanticsLabel: l10n.seatStepperRemove,
+          size: keySize,
           filled: false,
           onTap: canDec ? () => _step(-1) : null,
         ),
@@ -57,13 +67,17 @@ class SeatStepper extends StatelessWidget {
             child: ExcludeSemantics(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  '$value',
-                  key: const ValueKey('seat-stepper-value'),
-                  textAlign: TextAlign.center,
-                  textDirection: TextDirection.ltr,
-                  style: (valueStyle ?? LLText.boardXl).copyWith(color: c.ink),
-                ),
+                child:
+                    center ??
+                    Text(
+                      '$value',
+                      key: const ValueKey('seat-stepper-value'),
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.ltr,
+                      style: (valueStyle ?? LLText.boardXl).copyWith(
+                        color: c.ink,
+                      ),
+                    ),
               ),
             ),
           ),
@@ -72,6 +86,7 @@ class SeatStepper extends StatelessWidget {
           key: const ValueKey('seat-stepper-plus'),
           label: '+1',
           semanticsLabel: l10n.seatStepperAdd,
+          size: keySize,
           filled: true,
           onTap: canInc ? () => _step(1) : null,
         ),
@@ -85,12 +100,14 @@ class _Key extends StatelessWidget {
     super.key,
     required this.label,
     required this.semanticsLabel,
+    required this.size,
     required this.filled,
     required this.onTap,
   });
 
   final String label;
   final String semanticsLabel;
+  final double size;
   final bool filled;
   final VoidCallback? onTap;
 
@@ -102,15 +119,13 @@ class _Key extends StatelessWidget {
       borderRadius: BorderRadius.circular(LLRadius.lg),
     );
     final style = ButtonStyle(
-      fixedSize: const WidgetStatePropertyAll(
-        Size.square(LLSize.stepperDriver),
-      ),
-      minimumSize: const WidgetStatePropertyAll(
-        Size.square(LLSize.stepperDriver),
-      ),
+      fixedSize: WidgetStatePropertyAll(Size.square(size)),
+      minimumSize: WidgetStatePropertyAll(Size.square(size)),
       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
       shape: WidgetStatePropertyAll(shape),
-      textStyle: WidgetStatePropertyAll(LLText.boardLg),
+      textStyle: WidgetStatePropertyAll(
+        size < LLSize.stepperDriver ? LLText.title1 : LLText.boardLg,
+      ),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
     final text = Text(label, textDirection: TextDirection.ltr);

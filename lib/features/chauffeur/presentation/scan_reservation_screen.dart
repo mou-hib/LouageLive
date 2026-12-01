@@ -15,7 +15,7 @@ import '../data/file_error.dart';
 import '../data/reservation_passage.dart';
 import '../logic/chauffeur_providers.dart';
 import 'file_error_message.dart';
-import 'widgets/label_value_row.dart';
+import '../../../core/widgets/label_value_row.dart';
 import 'widgets/scan_camera.dart';
 
 enum _Etape { scan, verification, validee }

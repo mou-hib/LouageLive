@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
-/// "Label ........ value" row of the chauffeur sheets and cards (C5, C6).
+/// "Label ........ value" row of sheets and cards (C5, C6, D1–D3).
 /// [ltr] keeps numbers, fares and counts left-to-right in Arabic.
 class LabelValueRow extends StatelessWidget {
   const LabelValueRow({
@@ -50,7 +50,7 @@ class LabelValueRow extends StatelessWidget {
   }
 }
 
-/// "Mouhib M." — what the chauffeur may know of a voyageur.
+/// "Mouhib M." — what the chauffeur or the agent shows of a person.
 String nomVoyageur(AppLocalizations l10n, String? prenom, String? initiale) =>
     switch ((prenom, initiale)) {
       (final p?, final i?) => l10n.voyageurNom(p, i),

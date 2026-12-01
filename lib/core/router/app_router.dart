@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/admin/presentation/admin_home_screen.dart';
 import '../../features/agent/presentation/agent_home_screen.dart';
+import '../../features/agent/presentation/agent_placeholder_screen.dart';
+import '../../features/agent/presentation/corriger_places_screen.dart';
 import '../../features/auth/data/user_role.dart';
 import '../../features/auth/logic/auth_providers.dart';
 import '../../features/auth/presentation/change_password_screen.dart';
@@ -65,6 +67,13 @@ abstract final class AppRoutes {
   /// B6 — ticket of a reservation (B8 once expired / cancelled).
   static String voyageurTicket(String reservationId) =>
       '/voyageur/ticket/$reservationId';
+
+  /// D2 — correct the seats of the head louage [passageId].
+  static String agentCorriger(String passageId) => '/agent/corriger/$passageId';
+
+  /// Placeholders: D4 add a louage to the queue, D5 new chauffeur.
+  static const agentAjouter = '/agent/ajouter';
+  static const agentNouveauChauffeur = '/agent/nouveau-chauffeur';
 
   /// Widget gallery, registered in debug builds only.
   static const devGallery = '/dev/gallery';
@@ -231,6 +240,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: UserRole.agent.homePath,
         builder: (context, state) => const AgentHomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'corriger/:passageId',
+            builder: (context, state) => CorrigerPlacesScreen(
+              passageId: state.pathParameters['passageId']!,
+            ),
+          ),
+          GoRoute(
+            path: 'ajouter',
+            builder: (context, state) => AgentPlaceholderScreen(
+              title: (l10n) => l10n.agentAjouterLouage,
+              icon: Icons.add_road,
+            ),
+          ),
+          GoRoute(
+            path: 'nouveau-chauffeur',
+            builder: (context, state) => AgentPlaceholderScreen(
+              title: (l10n) => l10n.agentNouveauChauffeur,
+              icon: Icons.person_add_alt,
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: UserRole.admin.homePath,

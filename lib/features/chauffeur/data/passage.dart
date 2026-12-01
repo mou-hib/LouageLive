@@ -36,16 +36,17 @@ class Passage {
     required this.stationNom,
     required this.stationVille,
     required this.villeArrivee,
+    this.tarif = 0,
     this.heureRetrait,
   });
 
   /// Columns [Passage.fromRow] reads.
   static const columns =
       'id, etat, places_occupees, capacite, ligne_id, heure_retrait, '
-      'lignes(ville_arrivee, stations(nom, ville))';
+      'lignes(ville_arrivee, tarif, stations(nom, ville))';
 
   /// From a `passages` row with embedded
-  /// `lignes(ville_arrivee, stations(nom, ville))`.
+  /// `lignes(ville_arrivee, tarif, stations(nom, ville))`.
   factory Passage.fromRow(Map<String, dynamic> row) => switch (row) {
     {
       'id': final String id,
@@ -70,6 +71,10 @@ class Passage {
         stationNom: stationNom,
         stationVille: ville,
         villeArrivee: villeArrivee,
+        tarif: switch (row['lignes']) {
+          {'tarif': final num t} => t.toDouble(),
+          _ => 0,
+        },
         heureRetrait: switch (row['heure_retrait']) {
           final String t => DateTime.tryParse(t),
           _ => null,
@@ -89,6 +94,9 @@ class Passage {
   final String stationVille;
   final String villeArrivee;
 
+  /// Official fare of the line in TND (C5 « À encaisser », C6 total).
+  final double tarif;
+
   /// When the louage left the queue: taken out by an agent (RETIRE) or by
   /// the chauffeur (QUITTE).
   final DateTime? heureRetrait;
@@ -106,6 +114,7 @@ class Passage {
       other.stationNom == stationNom &&
       other.stationVille == stationVille &&
       other.villeArrivee == villeArrivee &&
+      other.tarif == tarif &&
       other.heureRetrait == heureRetrait;
 
   @override
@@ -118,6 +127,7 @@ class Passage {
     stationNom,
     stationVille,
     villeArrivee,
+    tarif,
     heureRetrait,
   );
 }

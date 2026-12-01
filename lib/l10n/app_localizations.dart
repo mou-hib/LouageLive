@@ -1262,18 +1262,6 @@ abstract class AppLocalizations {
   /// **'Scanner une réservation'**
   String get scanReservation;
 
-  /// C6 (provisoire) : titre
-  ///
-  /// In fr, this message translates to:
-  /// **'Louage complet'**
-  String get completTitle;
-
-  /// C6 (provisoire) : message
-  ///
-  /// In fr, this message translates to:
-  /// **'L\'écran de départ arrive à la prochaine étape.'**
-  String get completPlaceholder;
-
   /// C8 : titre
   ///
   /// In fr, this message translates to:
@@ -1818,6 +1806,228 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{plaque} · ⁦{eta}⁩ · ⁦{tarif}⁩'**
   String activeReservationMeta(String plaque, String eta, String tarif);
+
+  /// C5 : consigne sous le cadre
+  ///
+  /// In fr, this message translates to:
+  /// **'Placez le QR du ticket du voyageur dans le cadre.'**
+  String get scanResaHint;
+
+  /// C5 : puce verte après un scan réussi
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation validée'**
+  String get scanResaValidee;
+
+  /// C5 : libellé de ligne
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageur'**
+  String get scanResaVoyageur;
+
+  /// C5 : libellé de ligne
+  ///
+  /// In fr, this message translates to:
+  /// **'Places'**
+  String get scanResaPlaces;
+
+  /// C5 : montant à encaisser (espèces)
+  ///
+  /// In fr, this message translates to:
+  /// **'À encaisser'**
+  String get scanResaAEncaisser;
+
+  /// C5 : le scan ne change pas le nombre de places
+  ///
+  /// In fr, this message translates to:
+  /// **'La place était déjà comptée : le louage reste à ⁦{occupees}/{capacite}⁩.'**
+  String scanResaDejaComptee(int occupees, int capacite);
+
+  /// C5 : bouton principal après un scan
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour au louage'**
+  String get backToLouage;
+
+  /// C5 : bouton texte après un scan
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner une autre réservation'**
+  String get scanAnotherReservation;
+
+  /// Prénom + initiale du nom d'un voyageur
+  ///
+  /// In fr, this message translates to:
+  /// **'{prenom} {initiale}.'**
+  String voyageurNom(String prenom, String initiale);
+
+  /// Voyageur sans prénom renseigné
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageur'**
+  String get voyageurSansNom;
+
+  /// Scan refusé : QR_RESERVATION_INVALIDE
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce QR code n\'est pas un ticket Louage Live.'**
+  String get fileErrQrReservationInvalide;
+
+  /// Scan refusé : RESERVATION_AUTRE_LOUAGE
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation est pour un autre louage.'**
+  String get fileErrReservationAutreLouage;
+
+  /// Scan refusé : RESERVATION_DEJA_SCANNEE
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation a déjà été scannée.'**
+  String get fileErrReservationDejaScannee;
+
+  /// Scan refusé : RESERVATION_EXPIREE
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation a expiré : elle n\'est plus valable.'**
+  String get fileErrReservationExpiree;
+
+  /// Scan refusé : RESERVATION_ANNULEE
+  ///
+  /// In fr, this message translates to:
+  /// **'Le voyageur a annulé cette réservation.'**
+  String get fileErrReservationAnnulee;
+
+  /// C6 : libellé de ligne
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations scannées'**
+  String get departResaScannees;
+
+  /// C6 : aucune réservation sur ce louage
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get departAucuneReservation;
+
+  /// C6 : libellé de ligne
+  ///
+  /// In fr, this message translates to:
+  /// **'Passagers'**
+  String get departPassagers;
+
+  /// C6 : « 8 · 96 DT »
+  ///
+  /// In fr, this message translates to:
+  /// **'⁦{passagers}⁩ · ⁦{montant}⁩'**
+  String departPassagersValeur(int passagers, String montant);
+
+  /// C6 : explication
+  ///
+  /// In fr, this message translates to:
+  /// **'Après votre départ, le louage suivant passe automatiquement en tête.'**
+  String get departSuivantEnTete;
+
+  /// C6 : bouton principal
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le départ'**
+  String get confirmDepart;
+
+  /// C6 : titre de la feuille de confirmation
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le départ ?'**
+  String get confirmDepartTitle;
+
+  /// C6 : texte de la feuille de confirmation
+  ///
+  /// In fr, this message translates to:
+  /// **'{plaque} quitte la file {ligne} avec {passagers, plural, =1{1 passager} other{{passagers} passagers}}. Le départ ne pourra pas être annulé.'**
+  String confirmDepartBody(String plaque, String ligne, int passagers);
+
+  /// C6 bloqué : titre de l'alerte
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 réservation pas encore scannée} other{{count} réservations pas encore scannées}}'**
+  String departBloqueTitre(int count);
+
+  /// C6 bloqué : une réservation en attente
+  ///
+  /// In fr, this message translates to:
+  /// **'{voyageur} · expire à ⁦{heure}⁩ ({restant})'**
+  String departBloqueLigne(String voyageur, DateTime heure, String restant);
+
+  /// C6 bloqué : réservation en attente connue seulement par l'erreur RESERVATION_EN_ATTENTE
+  ///
+  /// In fr, this message translates to:
+  /// **'Expire à ⁦{heure}⁩ ({restant})'**
+  String departBloqueLigneSansNom(DateTime heure, String restant);
+
+  /// Temps restant avant l'expiration
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes, plural, =0{dans moins d\'1 min} =1{dans 1 min} other{dans {minutes} min}}'**
+  String dansMinutes(int minutes);
+
+  /// C6 bloqué : information
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'agent de station peut autoriser le départ. La réservation sera alors annulée.'**
+  String get departBloqueAgent;
+
+  /// Après PARTI : titre
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon voyage !'**
+  String get bonVoyageTitre;
+
+  /// Après PARTI : ligne et passagers
+  ///
+  /// In fr, this message translates to:
+  /// **'{ligne} · {passagers, plural, =1{1 passager} other{{passagers} passagers}}'**
+  String bonVoyageMessage(String ligne, int passagers);
+
+  /// Après PARTI : explication
+  ///
+  /// In fr, this message translates to:
+  /// **'Le louage suivant passe en tête de la file.'**
+  String get bonVoyageSuivant;
+
+  /// C7 : surtitre du résumé
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get departsAujourdhui;
+
+  /// C7 : nombre de départs du jour
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun départ} =1{1 départ} other{{count} départs}}'**
+  String departsCount(int count);
+
+  /// C7 : passagers du jour
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{0 passager} =1{1 passager} other{{count} passagers}}'**
+  String passagersCount(int count);
+
+  /// C7 : places et réservations d'un départ
+  ///
+  /// In fr, this message translates to:
+  /// **'⁦{occupees}/{capacite}⁩ · {reservations, plural, =0{aucune réservation} =1{1 réservation} other{{reservations} réservations}}'**
+  String departDetail(int occupees, int capacite, int reservations);
+
+  /// C7 : heure d'un départ
+  ///
+  /// In fr, this message translates to:
+  /// **'{heure}'**
+  String departHeure(DateTime heure);
+
+  /// C7 : liste vide
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun départ aujourd\'hui. Vos départs confirmés apparaîtront ici.'**
+  String get departsVide;
 }
 
 class _AppLocalizationsDelegate

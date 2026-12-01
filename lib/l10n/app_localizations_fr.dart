@@ -731,13 +731,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanReservation => 'Scanner une réservation';
 
   @override
-  String get completTitle => 'Louage complet';
-
-  @override
-  String get completPlaceholder =>
-      'L\'écran de départ arrive à la prochaine étape.';
-
-  @override
   String get retireTitle => 'Louage retiré de la file';
 
   @override
@@ -1114,4 +1107,205 @@ class AppLocalizationsFr extends AppLocalizations {
   String activeReservationMeta(String plaque, String eta, String tarif) {
     return '$plaque · ⁦$eta⁩ · ⁦$tarif⁩';
   }
+
+  @override
+  String get scanResaHint =>
+      'Placez le QR du ticket du voyageur dans le cadre.';
+
+  @override
+  String get scanResaValidee => 'Réservation validée';
+
+  @override
+  String get scanResaVoyageur => 'Voyageur';
+
+  @override
+  String get scanResaPlaces => 'Places';
+
+  @override
+  String get scanResaAEncaisser => 'À encaisser';
+
+  @override
+  String scanResaDejaComptee(int occupees, int capacite) {
+    return 'La place était déjà comptée : le louage reste à ⁦$occupees/$capacite⁩.';
+  }
+
+  @override
+  String get backToLouage => 'Retour au louage';
+
+  @override
+  String get scanAnotherReservation => 'Scanner une autre réservation';
+
+  @override
+  String voyageurNom(String prenom, String initiale) {
+    return '$prenom $initiale.';
+  }
+
+  @override
+  String get voyageurSansNom => 'Voyageur';
+
+  @override
+  String get fileErrQrReservationInvalide =>
+      'Ce QR code n\'est pas un ticket Louage Live.';
+
+  @override
+  String get fileErrReservationAutreLouage =>
+      'Cette réservation est pour un autre louage.';
+
+  @override
+  String get fileErrReservationDejaScannee =>
+      'Cette réservation a déjà été scannée.';
+
+  @override
+  String get fileErrReservationExpiree =>
+      'Cette réservation a expiré : elle n\'est plus valable.';
+
+  @override
+  String get fileErrReservationAnnulee =>
+      'Le voyageur a annulé cette réservation.';
+
+  @override
+  String get departResaScannees => 'Réservations scannées';
+
+  @override
+  String get departAucuneReservation => 'Aucune';
+
+  @override
+  String get departPassagers => 'Passagers';
+
+  @override
+  String departPassagersValeur(int passagers, String montant) {
+    return '⁦$passagers⁩ · ⁦$montant⁩';
+  }
+
+  @override
+  String get departSuivantEnTete =>
+      'Après votre départ, le louage suivant passe automatiquement en tête.';
+
+  @override
+  String get confirmDepart => 'Confirmer le départ';
+
+  @override
+  String get confirmDepartTitle => 'Confirmer le départ ?';
+
+  @override
+  String confirmDepartBody(String plaque, String ligne, int passagers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      passagers,
+      locale: localeName,
+      other: '$passagers passagers',
+      one: '1 passager',
+    );
+    return '$plaque quitte la file $ligne avec $_temp0. Le départ ne pourra pas être annulé.';
+  }
+
+  @override
+  String departBloqueTitre(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réservations pas encore scannées',
+      one: '1 réservation pas encore scannée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departBloqueLigne(String voyageur, DateTime heure, String restant) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$voyageur · expire à ⁦$heureString⁩ ($restant)';
+  }
+
+  @override
+  String departBloqueLigneSansNom(DateTime heure, String restant) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'Expire à ⁦$heureString⁩ ($restant)';
+  }
+
+  @override
+  String dansMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'dans $minutes min',
+      one: 'dans 1 min',
+      zero: 'dans moins d\'1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get departBloqueAgent =>
+      'L\'agent de station peut autoriser le départ. La réservation sera alors annulée.';
+
+  @override
+  String get bonVoyageTitre => 'Bon voyage !';
+
+  @override
+  String bonVoyageMessage(String ligne, int passagers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      passagers,
+      locale: localeName,
+      other: '$passagers passagers',
+      one: '1 passager',
+    );
+    return '$ligne · $_temp0';
+  }
+
+  @override
+  String get bonVoyageSuivant => 'Le louage suivant passe en tête de la file.';
+
+  @override
+  String get departsAujourdhui => 'Aujourd\'hui';
+
+  @override
+  String departsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count départs',
+      one: '1 départ',
+      zero: 'Aucun départ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String passagersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passagers',
+      one: '1 passager',
+      zero: '0 passager',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departDetail(int occupees, int capacite, int reservations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reservations,
+      locale: localeName,
+      other: '$reservations réservations',
+      one: '1 réservation',
+      zero: 'aucune réservation',
+    );
+    return '⁦$occupees/$capacite⁩ · $_temp0';
+  }
+
+  @override
+  String departHeure(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String get departsVide =>
+      'Aucun départ aujourd\'hui. Vos départs confirmés apparaîtront ici.';
 }

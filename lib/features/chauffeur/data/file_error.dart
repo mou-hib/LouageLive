@@ -21,6 +21,11 @@ enum FileError {
   reservationImpossible,
   reservationIntrouvable,
   annulationImpossible,
+  qrReservationInvalide,
+  reservationAutreLouage,
+  reservationDejaScannee,
+  reservationExpiree,
+  reservationAnnulee,
   reseau,
   inconnue,
 }
@@ -59,6 +64,11 @@ const _codes = {
   'RESERVATION_IMPOSSIBLE': FileError.reservationImpossible,
   'RESERVATION_INTROUVABLE': FileError.reservationIntrouvable,
   'ANNULATION_IMPOSSIBLE': FileError.annulationImpossible,
+  'QR_RESERVATION_INVALIDE': FileError.qrReservationInvalide,
+  'RESERVATION_AUTRE_LOUAGE': FileError.reservationAutreLouage,
+  'RESERVATION_DEJA_SCANNEE': FileError.reservationDejaScannee,
+  'RESERVATION_EXPIREE': FileError.reservationExpiree,
+  'RESERVATION_ANNULEE': FileError.reservationAnnulee,
 };
 
 /// Expiry time carried in the DETAIL of a `RESERVATION_EN_ATTENTE` error,

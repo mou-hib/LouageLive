@@ -361,7 +361,9 @@ void main() {
       '−1 under the reservations rolls back (PLACES_SOUS_RESERVATIONS)',
       (tester) async {
         final repo = remplissage(places: 2)
-          ..reservations = [DateTime(2026, 11, 27, 14, 20)];
+          ..reservations = [
+            testResa(expiration: DateTime(2026, 11, 27, 14, 20)),
+          ];
         repo.onModifier = (_) async =>
             throw const FileAttenteException(FileError.placesSousReservations);
         await pumpChauffeurHome(tester, repo);
@@ -483,7 +485,7 @@ void main() {
           placesOccupees: 7,
         ),
         file: testFile(rang: 1),
-        reservations: [DateTime(2026, 11, 27, 14, 20)],
+        reservations: [testResa(expiration: DateTime(2026, 11, 27, 14, 20))],
       ),
       'complet': () => FakeChauffeurRepository(
         louage: testLouage,

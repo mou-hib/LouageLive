@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'file_error.dart';
 import 'louage.dart';
 import 'passage.dart';
+import 'reservation_passage.dart';
 import 'station.dart';
 
 /// What the Realtime subscription of [ChauffeurRepository.ecouter] reports.
@@ -24,7 +25,8 @@ enum FileSignal {
 
 /// Chauffeur data: their louage, their current passage, and joining a
 /// queue. Every write goes through an RPC (`rejoindre_file`,
-/// `quitter_file`, `modifier_places`), never a direct write (rule 1).
+/// `quitter_file`, `modifier_places`, `scanner_reservation`,
+/// `confirmer_depart`), never a direct write (rule 1).
 class ChauffeurRepository {
   ChauffeurRepository(this._client);
 
@@ -103,21 +105,53 @@ class ChauffeurRepository {
     return [for (final r in rows) FileEntree.fromRow(r)];
   });
 
-  /// Expiry times of the reservations of [passageId] not scanned yet,
-  /// soonest first.
-  Future<List<DateTime>> reservationsAScanner(String passageId) =>
+  /// Active reservations of [passageId] (`reservations_du_passage` RPC):
+  /// not scanned yet first, soonest expiry first, then the scanned ones.
+  /// The RPC adds the voyageur's first name and initial, which RLS hides
+  /// from a direct select of `profils`.
+  Future<List<ReservationPassage>> reservationsDuPassage(String passageId) =>
       _guard(() async {
-        final rows = await _client
-            .from('reservations')
-            .select('date_expiration')
-            .eq('passage_id', passageId)
-            .eq('etat', 'EN_ATTENTE')
-            .order('date_expiration', ascending: true);
+        final rows = await _client.rpc<List<dynamic>>(
+          'reservations_du_passage',
+          params: {'p_passage_id': passageId},
+        );
         return [
           for (final r in rows)
-            if (r['date_expiration'] case final String t) ?DateTime.tryParse(t),
+            ReservationPassage.fromRow(r as Map<String, dynamic>),
         ];
       });
+
+  /// Validates the ticket whose QR code is [code] (`scanner_reservation`
+  /// RPC): EN_ATTENTE → CONFIRMEE. Throws the RPC's error code otherwise
+  /// (wrong louage, already scanned, expired, cancelled, unknown).
+  Future<ScanResultat> scannerReservation(String code) => _guard(() async {
+    final result = await _client.rpc<dynamic>(
+      'scanner_reservation',
+      params: {'p_code_qr': code.trim()},
+    );
+    return ScanResultat.fromJson(result);
+  });
+
+  /// Full louage leaves (`confirmer_depart` RPC) → PARTI. Refused with
+  /// RESERVATION_EN_ATTENTE while a reservation is not scanned yet.
+  Future<void> confirmerDepart(String passageId) => _guard(() async {
+    await _client.rpc<dynamic>(
+      'confirmer_depart',
+      params: {'p_passage_id': passageId},
+    );
+  });
+
+  /// My louage's departures (PARTI) since [depuis], latest first (C7).
+  Future<List<Depart>> mesDeparts(DateTime depuis) => _guard(() async {
+    final rows = await _client
+        .from('passages')
+        .select('${Depart.columns}, louages!inner(chauffeur_id)')
+        .eq('louages.chauffeur_id', _uid)
+        .eq('etat', EtatPassage.parti.value)
+        .gte('heure_depart', depuis.toUtc().toIso8601String())
+        .order('heure_depart', ascending: false);
+    return [for (final r in rows) Depart.fromRow(r)];
+  });
 
   /// +1 / −1 passenger (`modifier_places` RPC). Returns the seats occupied
   /// after the change, as stored by the database.

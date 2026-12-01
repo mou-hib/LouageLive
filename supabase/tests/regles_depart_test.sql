@@ -181,7 +181,7 @@ select lives_ok($$select public.reserver_place('99999999-0000-0000-0000-00000000
 set local request.jwt.claims to '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}';
 select is((public.scanner_reservation(
             (select code_qr from public.reservations
-             where voyageur_id = 'aaaaaaaa-0000-0000-0000-000000000001' and etat = 'EN_ATTENTE'))).etat::text,
+             where voyageur_id = 'aaaaaaaa-0000-0000-0000-000000000001' and etat = 'EN_ATTENTE'))) ->> 'etat',
   'CONFIRMEE', 'chauffeur1 scans voyageur1');
 
 -- voyageur1 (CONFIRMEE dans P1) ne peut pas re-réserver P1

@@ -720,12 +720,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanReservation => 'مسح حجز';
 
   @override
-  String get completTitle => 'اللواج ممتلئ';
-
-  @override
-  String get completPlaceholder => 'شاشة الانطلاق قادمة في المرحلة التالية.';
-
-  @override
   String get retireTitle => 'سُحب اللواج من الطابور';
 
   @override
@@ -1102,4 +1096,214 @@ class AppLocalizationsAr extends AppLocalizations {
   String activeReservationMeta(String plaque, String eta, String tarif) {
     return '$plaque · ⁦$eta⁩ · ⁦$tarif⁩';
   }
+
+  @override
+  String get scanResaHint => 'ضع رمز QR الخاص بتذكرة المسافر داخل الإطار.';
+
+  @override
+  String get scanResaValidee => 'تم تأكيد الحجز';
+
+  @override
+  String get scanResaVoyageur => 'المسافر';
+
+  @override
+  String get scanResaPlaces => 'المقاعد';
+
+  @override
+  String get scanResaAEncaisser => 'المبلغ المطلوب';
+
+  @override
+  String scanResaDejaComptee(int occupees, int capacite) {
+    return 'المقعد محسوب مسبقًا: يبقى اللواج ⁦$occupees/$capacite⁩.';
+  }
+
+  @override
+  String get backToLouage => 'العودة إلى اللواج';
+
+  @override
+  String get scanAnotherReservation => 'مسح حجز آخر';
+
+  @override
+  String voyageurNom(String prenom, String initiale) {
+    return '$prenom $initiale.';
+  }
+
+  @override
+  String get voyageurSansNom => 'مسافر';
+
+  @override
+  String get fileErrQrReservationInvalide =>
+      'رمز QR هذا ليس تذكرة Louage Live.';
+
+  @override
+  String get fileErrReservationAutreLouage => 'هذا الحجز خاص بلواج آخر.';
+
+  @override
+  String get fileErrReservationDejaScannee => 'تم مسح هذا الحجز من قبل.';
+
+  @override
+  String get fileErrReservationExpiree =>
+      'انتهت صلاحية هذا الحجز: لم يعد صالحًا.';
+
+  @override
+  String get fileErrReservationAnnulee => 'ألغى المسافر هذا الحجز.';
+
+  @override
+  String get departResaScannees => 'الحجوزات الممسوحة';
+
+  @override
+  String get departAucuneReservation => 'لا يوجد';
+
+  @override
+  String get departPassagers => 'الركاب';
+
+  @override
+  String departPassagersValeur(int passagers, String montant) {
+    return '⁦$passagers⁩ · ⁦$montant⁩';
+  }
+
+  @override
+  String get departSuivantEnTete =>
+      'بعد انطلاقك، يصبح اللواج التالي في المقدمة تلقائيًا.';
+
+  @override
+  String get confirmDepart => 'تأكيد الانطلاق';
+
+  @override
+  String get confirmDepartTitle => 'تأكيد الانطلاق؟';
+
+  @override
+  String confirmDepartBody(String plaque, String ligne, int passagers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      passagers,
+      locale: localeName,
+      other: '$passagers راكبًا',
+      few: '$passagers ركاب',
+      two: 'راكبين',
+      one: 'راكب واحد',
+    );
+    return 'يغادر $plaque طابور $ligne مع $_temp0. لا يمكن إلغاء الانطلاق بعد ذلك.';
+  }
+
+  @override
+  String departBloqueTitre(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حجزًا لم يُمسح بعد',
+      few: '$count حجوزات لم تُمسح بعد',
+      two: 'حجزان لم يُمسحا بعد',
+      one: 'حجز واحد لم يُمسح بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departBloqueLigne(String voyageur, DateTime heure, String restant) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$voyageur · ينتهي على الساعة ⁦$heureString⁩ ($restant)';
+  }
+
+  @override
+  String departBloqueLigneSansNom(DateTime heure, String restant) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'ينتهي على الساعة ⁦$heureString⁩ ($restant)';
+  }
+
+  @override
+  String dansMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'خلال $minutes دقيقة',
+      few: 'خلال $minutes دقائق',
+      two: 'خلال دقيقتين',
+      one: 'خلال دقيقة',
+      zero: 'خلال أقل من دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get departBloqueAgent =>
+      'يمكن لعون المحطة السماح بالانطلاق، وعندها يُلغى الحجز.';
+
+  @override
+  String get bonVoyageTitre => 'رحلة سعيدة!';
+
+  @override
+  String bonVoyageMessage(String ligne, int passagers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      passagers,
+      locale: localeName,
+      other: '$passagers راكبًا',
+      few: '$passagers ركاب',
+      two: 'راكبان',
+      one: 'راكب واحد',
+    );
+    return '$ligne · $_temp0';
+  }
+
+  @override
+  String get bonVoyageSuivant => 'اللواج التالي أصبح في مقدمة الطابور.';
+
+  @override
+  String get departsAujourdhui => 'اليوم';
+
+  @override
+  String departsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count انطلاقًا',
+      few: '$count انطلاقات',
+      two: 'انطلاقان',
+      one: 'انطلاق واحد',
+      zero: 'لا انطلاقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String passagersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count راكبًا',
+      few: '$count ركاب',
+      two: 'راكبان',
+      one: 'راكب واحد',
+      zero: '0 راكب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departDetail(int occupees, int capacite, int reservations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reservations,
+      locale: localeName,
+      other: '$reservations حجزًا',
+      few: '$reservations حجوزات',
+      two: 'حجزان',
+      one: 'حجز واحد',
+      zero: 'بدون حجز',
+    );
+    return '⁦$occupees/$capacite⁩ · $_temp0';
+  }
+
+  @override
+  String departHeure(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$heureString';
+  }
+
+  @override
+  String get departsVide => 'لا انطلاقات اليوم. ستظهر هنا انطلاقاتك المؤكدة.';
 }

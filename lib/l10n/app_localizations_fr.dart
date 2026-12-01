@@ -966,4 +966,152 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get fileErrReservationImpossible =>
+      'Réservation impossible sur ce louage.';
+
+  @override
+  String get fileErrReservationIntrouvable => 'Réservation introuvable.';
+
+  @override
+  String get fileErrAnnulationImpossible =>
+      'Cette réservation ne peut plus être annulée.';
+
+  @override
+  String get rowLouage => 'Louage';
+
+  @override
+  String get rowPlacesOccupees => 'Places occupées';
+
+  @override
+  String get rowPlacesReservees => 'Places réservées';
+
+  @override
+  String get rowAPayer => 'À payer au chauffeur';
+
+  @override
+  String get ticketPlaces => 'Places';
+
+  @override
+  String get ticketAPayer => 'À payer';
+
+  @override
+  String reservationHoldInfo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'Votre place est gardée $_temp0. Passé ce délai sans être scannée, la réservation expire et la place est libérée.';
+  }
+
+  @override
+  String get reservationHoldInfoNoN =>
+      'Votre place est gardée quelques minutes. Passé ce délai sans être scannée, la réservation expire et la place est libérée.';
+
+  @override
+  String get reservationRules =>
+      'Paiement en espèces au chauffeur à l\'embarquement. Une seule réservation à la fois.';
+
+  @override
+  String get confirmReservation => 'Confirmer la réservation';
+
+  @override
+  String get myTicket => 'Mon ticket';
+
+  @override
+  String expiresIn(String time) {
+    return 'Expire dans ⁦$time⁩';
+  }
+
+  @override
+  String get showToDriver => 'Montrez ce code au chauffeur';
+
+  @override
+  String get qrA11y => 'Code QR de votre réservation';
+
+  @override
+  String get cancelReservation => 'Annuler la réservation';
+
+  @override
+  String get cancelSheetTitle => 'Annuler la réservation ?';
+
+  @override
+  String get cancelSheetBody =>
+      'Votre place est libérée tout de suite pour un autre voyageur. Aucune pénalité : vous pourrez réserver à nouveau s\'il reste des places.';
+
+  @override
+  String get keepMySeat => 'Garder ma place';
+
+  @override
+  String get reservationConfirmedBanner =>
+      'Réservation confirmée par le chauffeur. Bon voyage !';
+
+  @override
+  String get ticketOfflineBanner =>
+      'Pas de connexion : ticket enregistré sur le téléphone, il reste valable.';
+
+  @override
+  String get reservationExpiredTitle => 'Réservation expirée';
+
+  @override
+  String get reservationCancelledTitle => 'Réservation annulée';
+
+  @override
+  String reservationExpiredAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'Votre place n\'a pas été scannée avant ⁦$heureString⁩. Elle a été libérée.';
+  }
+
+  @override
+  String reservationCancelledAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'Réservation annulée à ⁦$heureString⁩. La place a été libérée.';
+  }
+
+  @override
+  String get sameLouageStillOpen => 'Ce louage a encore des places';
+
+  @override
+  String get bookAgain => 'Réserver à nouveau';
+
+  @override
+  String get sectionEnCours => 'En cours';
+
+  @override
+  String get sectionPassees => 'Passées';
+
+  @override
+  String get showTicket => 'Afficher le ticket';
+
+  @override
+  String get reservationsEmptyTitle => 'Aucune réservation';
+
+  @override
+  String get reservationsEmptyMessage =>
+      'Réservez une place depuis la file d\'une ligne : elle apparaîtra ici avec son ticket.';
+
+  @override
+  String get searchTrip => 'Rechercher un trajet';
+
+  @override
+  String pastReservationMeta(DateTime date, DateTime heure, String tarif) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$dateString · ⁦$heureString⁩ · ⁦$tarif⁩';
+  }
+
+  @override
+  String activeReservationMeta(String plaque, String eta, String tarif) {
+    return '$plaque · ⁦$eta⁩ · ⁦$tarif⁩';
+  }
 }

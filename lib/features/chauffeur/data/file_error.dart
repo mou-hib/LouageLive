@@ -18,6 +18,9 @@ enum FileError {
   louageComplet,
   quitterImpossibleEnTete,
   passageDejaTermine,
+  reservationImpossible,
+  reservationIntrouvable,
+  annulationImpossible,
   reseau,
   inconnue,
 }
@@ -53,6 +56,9 @@ const _codes = {
   'LOUAGE_COMPLET': FileError.louageComplet,
   'QUITTER_IMPOSSIBLE_EN_TETE': FileError.quitterImpossibleEnTete,
   'PASSAGE_DEJA_TERMINE': FileError.passageDejaTermine,
+  'RESERVATION_IMPOSSIBLE': FileError.reservationImpossible,
+  'RESERVATION_INTROUVABLE': FileError.reservationIntrouvable,
+  'ANNULATION_IMPOSSIBLE': FileError.annulationImpossible,
 };
 
 /// Expiry time carried in the DETAIL of a `RESERVATION_EN_ATTENTE` error,

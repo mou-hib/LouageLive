@@ -955,4 +955,151 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get fileErrReservationImpossible => 'لا يمكن الحجز في هذا اللواج.';
+
+  @override
+  String get fileErrReservationIntrouvable => 'الحجز غير موجود.';
+
+  @override
+  String get fileErrAnnulationImpossible => 'لم يعد بالإمكان إلغاء هذا الحجز.';
+
+  @override
+  String get rowLouage => 'اللواج';
+
+  @override
+  String get rowPlacesOccupees => 'المقاعد المشغولة';
+
+  @override
+  String get rowPlacesReservees => 'المقاعد المحجوزة';
+
+  @override
+  String get rowAPayer => 'المبلغ للدفع للسائق';
+
+  @override
+  String get ticketPlaces => 'المقاعد';
+
+  @override
+  String get ticketAPayer => 'للدفع';
+
+  @override
+  String reservationHoldInfo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes دقيقة',
+      few: '$minutes دقائق',
+      two: 'دقيقتين',
+      one: 'دقيقة واحدة',
+    );
+    return 'يُحتفظ بمقعدك لمدة $_temp0. بعد هذه المدة دون مسح الرمز، ينتهي الحجز ويُحرَّر المقعد.';
+  }
+
+  @override
+  String get reservationHoldInfoNoN =>
+      'يُحتفظ بمقعدك لبضع دقائق. بعد هذه المدة دون مسح الرمز، ينتهي الحجز ويُحرَّر المقعد.';
+
+  @override
+  String get reservationRules =>
+      'الدفع نقدًا للسائق عند الصعود. حجز واحد في كل مرة.';
+
+  @override
+  String get confirmReservation => 'تأكيد الحجز';
+
+  @override
+  String get myTicket => 'تذكرتي';
+
+  @override
+  String expiresIn(String time) {
+    return 'ينتهي بعد ⁦$time⁩';
+  }
+
+  @override
+  String get showToDriver => 'أظهر هذا الرمز للسائق';
+
+  @override
+  String get qrA11y => 'رمز QR لحجزك';
+
+  @override
+  String get cancelReservation => 'إلغاء الحجز';
+
+  @override
+  String get cancelSheetTitle => 'إلغاء الحجز؟';
+
+  @override
+  String get cancelSheetBody =>
+      'يُحرَّر مقعدك فورًا لمسافر آخر. دون أي غرامة: يمكنك الحجز من جديد إن بقيت مقاعد.';
+
+  @override
+  String get keepMySeat => 'الاحتفاظ بمقعدي';
+
+  @override
+  String get reservationConfirmedBanner => 'أكّد السائق حجزك. رحلة سعيدة!';
+
+  @override
+  String get ticketOfflineBanner =>
+      'لا يوجد اتصال: التذكرة محفوظة على الهاتف وتبقى صالحة.';
+
+  @override
+  String get reservationExpiredTitle => 'انتهى الحجز';
+
+  @override
+  String get reservationCancelledTitle => 'أُلغي الحجز';
+
+  @override
+  String reservationExpiredAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'لم يُمسح رمز مقعدك قبل ⁦$heureString⁩، فتم تحريره.';
+  }
+
+  @override
+  String reservationCancelledAt(DateTime heure) {
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return 'أُلغي الحجز على الساعة ⁦$heureString⁩ وتم تحرير المقعد.';
+  }
+
+  @override
+  String get sameLouageStillOpen => 'لا تزال في هذا اللواج مقاعد شاغرة';
+
+  @override
+  String get bookAgain => 'احجز من جديد';
+
+  @override
+  String get sectionEnCours => 'الجاري';
+
+  @override
+  String get sectionPassees => 'السابقة';
+
+  @override
+  String get showTicket => 'عرض التذكرة';
+
+  @override
+  String get reservationsEmptyTitle => 'لا توجد حجوزات';
+
+  @override
+  String get reservationsEmptyMessage =>
+      'احجز مقعدًا من طابور أحد الخطوط: سيظهر هنا مع تذكرته.';
+
+  @override
+  String get searchTrip => 'البحث عن رحلة';
+
+  @override
+  String pastReservationMeta(DateTime date, DateTime heure, String tarif) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat heureDateFormat = intl.DateFormat.Hm(localeName);
+    final String heureString = heureDateFormat.format(heure);
+
+    return '$dateString · ⁦$heureString⁩ · ⁦$tarif⁩';
+  }
+
+  @override
+  String activeReservationMeta(String plaque, String eta, String tarif) {
+    return '$plaque · ⁦$eta⁩ · ⁦$tarif⁩';
+  }
 }

@@ -214,6 +214,8 @@ class LignesLiveNotifier extends AsyncNotifier<LignesLive> {
       case LigneDeconnectee():
         _abonne = false;
         _publierLive();
+      case ReservationModifiee():
+        return; // not on this channel
       case final PassageModifie e:
         _dernierSigne = DateTime.now();
         if (kDebugMode) {

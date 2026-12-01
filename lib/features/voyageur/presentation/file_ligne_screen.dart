@@ -22,6 +22,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/voyageur_models.dart';
 import '../logic/eta.dart';
 import '../logic/lignes_live.dart';
+import '../logic/reservations.dart';
 import '../logic/voyageur_providers.dart';
 import 'widgets/voyageur_widgets.dart';
 
@@ -479,7 +480,12 @@ class _BarreReserver extends ConsumerWidget {
       }),
     );
     final online = ref.isOnline;
+    // A pending reservation: the button opens its ticket (B6) instead.
+    final ticket = ref.watch(
+      mesReservationsProvider.select((s) => s.value?.enCours?.id),
+    );
     final raison = switch (tete) {
+      _ when ticket != null => null,
       _Tete.aucune => l10n.reserveDisabledNoHead,
       _Tete.complete => l10n.reserveDisabledComplet,
       _Tete.ouverte when !online => l10n.reserveDisabledOffline,
@@ -514,10 +520,19 @@ class _BarreReserver extends ConsumerWidget {
               ],
               LLButton(
                 key: const ValueKey('reserve-button'),
-                label: l10n.reserveSeat(formatTarif(l10n, ligne.tarif)),
-                onPressed: raison != null
-                    ? null
-                    : () => context.push(AppRoutes.voyageurReserver(ligne.id)),
+                icon: ticket == null ? null : Icons.qr_code_2,
+                label: ticket == null
+                    ? l10n.reserveSeat(formatTarif(l10n, ligne.tarif))
+                    : l10n.showTicket,
+                onPressed: switch ((ticket, raison)) {
+                  (final id?, _) => () => context.push(
+                    AppRoutes.voyageurTicket(id),
+                  ),
+                  (null, null) => () => context.push(
+                    AppRoutes.voyageurReserver(ligne.id),
+                  ),
+                  _ => null,
+                },
               ),
             ],
           ),

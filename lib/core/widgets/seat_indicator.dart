@@ -9,6 +9,9 @@ enum SeatIndicatorSize {
 
   /// [large] dots with the 64px board count (B4 head of queue).
   hero,
+
+  /// [large] dots with the 88px chauffeur count (C6 full louage).
+  board,
 }
 
 /// How full a louage is, by seats left.
@@ -97,6 +100,7 @@ class SeatIndicator extends StatelessWidget {
       SeatIndicatorSize.list => LLText.label,
       SeatIndicatorSize.large => LLText.boardLg,
       SeatIndicatorSize.hero => LLText.boardXl,
+      SeatIndicatorSize.board => LLText.boardCount,
     }.copyWith(color: countColor);
 
     return Semantics(
@@ -116,7 +120,7 @@ class SeatIndicator extends StatelessWidget {
             ),
             SizedBox(width: large ? LLSpace.s16 : LLSpace.s8),
             Flexible(
-              // The 64px hero count shrinks rather than overflow on a
+              // The 64px / 88px counts shrink rather than overflow on a
               // narrow phone; the other sizes always fit.
               child: FittedBox(
                 fit: BoxFit.scaleDown,

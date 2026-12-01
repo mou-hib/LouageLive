@@ -13,10 +13,11 @@ import '../../../l10n/app_localizations.dart';
 import '../data/louage.dart';
 import '../data/passage.dart';
 import '../logic/chauffeur_providers.dart';
+import 'bon_voyage_view.dart';
 import 'c3_file_attente_view.dart';
 import 'c4_remplissage_view.dart';
+import 'c6_complet_view.dart';
 import 'c8_retire_view.dart';
-import 'complet_placeholder_view.dart';
 import 'file_error_message.dart';
 import 'widgets/centered_message.dart';
 import 'widgets/chauffeur_scaffold.dart';
@@ -79,7 +80,8 @@ class ChauffeurHomeScreen extends ConsumerWidget {
         ChauffeurEcran.horsFile => _HorsFile(accueil: a),
         ChauffeurEcran.enAttente => FileAttenteView(accueil: a),
         ChauffeurEcran.remplissage => RemplissageView(accueil: a),
-        ChauffeurEcran.complet => CompletPlaceholderView(accueil: a),
+        ChauffeurEcran.complet => CompletView(accueil: a),
+        ChauffeurEcran.bonVoyage => BonVoyageView(accueil: a),
         ChauffeurEcran.retire => RetireView(accueil: a),
       };
 }
@@ -95,6 +97,14 @@ Future<void> ouvrirScanner(BuildContext context, WidgetRef ref) async {
       SnackBar(content: Text(AppLocalizations.of(context).joinedQueue)),
     );
   }
+}
+
+/// Opens C5 (from C4 / C6); the home refreshes when it closes so C6 can
+/// switch from blocked to ready even if the Realtime event is late.
+Future<void> ouvrirScanReservation(BuildContext context, WidgetRef ref) async {
+  await context.push<bool>(AppRoutes.chauffeurScanReservation);
+  if (!context.mounted) return;
+  await ref.read(chauffeurAccueilProvider.notifier).rafraichir();
 }
 
 /// "Tunis → Sousse" (mirrored arrow in Arabic).

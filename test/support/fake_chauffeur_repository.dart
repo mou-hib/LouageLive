@@ -11,6 +11,7 @@ import 'package:louage_live/features/chauffeur/data/chauffeur_repository.dart';
 import 'package:louage_live/features/chauffeur/data/file_error.dart';
 import 'package:louage_live/features/chauffeur/data/louage.dart';
 import 'package:louage_live/features/chauffeur/data/passage.dart';
+import 'package:louage_live/features/chauffeur/data/reservation_passage.dart';
 import 'package:louage_live/features/chauffeur/data/station.dart';
 import 'package:louage_live/features/chauffeur/logic/chauffeur_providers.dart';
 import 'package:louage_live/features/chauffeur/presentation/chauffeur_home_screen.dart';
@@ -34,7 +35,7 @@ class FakeChauffeurRepository implements ChauffeurRepository {
   Passage? passage;
   String? prenom;
   List<FileEntree> file;
-  List<DateTime> reservations;
+  List<ReservationPassage> reservations;
 
   /// When set, every read fails with it.
   FileError? error;
@@ -88,9 +89,70 @@ class FakeChauffeurRepository implements ChauffeurRepository {
   }
 
   @override
-  Future<List<DateTime>> reservationsAScanner(String passageId) async {
+  Future<List<ReservationPassage>> reservationsDuPassage(
+    String passageId,
+  ) async {
     _maybeFail();
     return reservations;
+  }
+
+  /// Codes sent to `scanner_reservation`, in order.
+  final scanCalls = <String>[];
+
+  /// When set, `scanner_reservation` fails with it; otherwise the first
+  /// reservation not scanned yet becomes scanned.
+  FileError? scanError;
+
+  @override
+  Future<ScanResultat> scannerReservation(String code) async {
+    scanCalls.add(code);
+    if (scanError case final e?) throw FileAttenteException(e);
+    final i = reservations.indexWhere((r) => !r.scannee);
+    final r = i < 0 ? null : reservations[i];
+    if (r != null) {
+      reservations = [...reservations]
+        ..[i] = ReservationPassage(
+          id: r.id,
+          scannee: true,
+          expiration: r.expiration,
+          prenom: r.prenom,
+          initiale: r.initiale,
+        );
+    }
+    final p = passage!;
+    return ScanResultat(
+      places: 1,
+      tarif: p.tarif,
+      placesOccupees: p.placesOccupees,
+      capacite: p.capacite,
+      prenom: r?.prenom,
+      initiale: r?.initiale,
+    );
+  }
+
+  /// Passages sent to `confirmer_depart`.
+  final departCalls = <String>[];
+
+  /// When set, `confirmer_depart` fails with it (the cause carries the
+  /// expiry for RESERVATION_EN_ATTENTE, like the real error DETAIL).
+  FileAttenteException? departError;
+
+  @override
+  Future<void> confirmerDepart(String passageId) async {
+    departCalls.add(passageId);
+    if (departError case final e?) throw e;
+    passage = copyPassage(passage!, etat: EtatPassage.parti);
+    file = const [];
+    reservations = const [];
+  }
+
+  /// Today's departures returned to C7.
+  List<Depart> departs = const [];
+
+  @override
+  Future<List<Depart>> mesDeparts(DateTime depuis) async {
+    _maybeFail();
+    return departs;
   }
 
   @override
@@ -178,6 +240,7 @@ Passage copyPassage(
   stationNom: p.stationNom,
   stationVille: p.stationVille,
   villeArrivee: p.villeArrivee,
+  tarif: p.tarif,
   heureRetrait: heureRetrait ?? p.heureRetrait,
 );
 
@@ -196,6 +259,22 @@ const testPassage = Passage(
   stationNom: 'Bab Saadoun',
   stationVille: 'Tunis',
   villeArrivee: 'Sousse',
+  tarif: 12,
+);
+
+/// A reservation of my passage: Mouhib M., expiring at [expiration].
+ReservationPassage testResa({
+  String id = 'r1',
+  bool scannee = false,
+  DateTime? expiration,
+  String? prenom = 'Mouhib',
+  String? initiale = 'M',
+}) => ReservationPassage(
+  id: id,
+  scannee: scannee,
+  expiration: expiration ?? DateTime.now().add(const Duration(minutes: 12)),
+  prenom: prenom,
+  initiale: initiale,
 );
 
 /// Queue of Tunis → Sousse with my louage (p1) at [rang].

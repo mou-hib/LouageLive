@@ -12,6 +12,7 @@ import '../data/chauffeur_repository.dart';
 import '../data/file_error.dart';
 import '../data/louage.dart';
 import '../data/passage.dart';
+import '../data/reservation_passage.dart';
 
 final chauffeurRepositoryProvider = Provider<ChauffeurRepository>(
   (ref) => ChauffeurRepository(ref.watch(supabaseClientProvider)),
@@ -25,6 +26,19 @@ const liveStaleAfter = Duration(seconds: 30);
 /// and the chauffeur lands on C1.
 const retraitVisiblePendant = Duration(hours: 6);
 
+/// The "Bon voyage" screen goes back to C1 on its own after this.
+const bonVoyagePendant = Duration(seconds: 6);
+
+/// How often C6 re-evaluates "expire dans N min".
+const compteAReboursTick = Duration(seconds: 10);
+
+/// C5 ignores the same refused code for this long (the camera keeps
+/// seeing it while the driver reads the error).
+const rescanMemeCodeApres = Duration(seconds: 3);
+
+/// Sentinel of [ChauffeurAccueil.copyWith] for "leave unchanged".
+const _garder = Object();
+
 /// Everything the chauffeur home shows, refreshed live.
 @immutable
 class ChauffeurAccueil {
@@ -33,8 +47,9 @@ class ChauffeurAccueil {
     required this.passage,
     this.prenom,
     this.file = const [],
-    this.reservationsAScanner = const [],
+    this.reservations = const [],
     this.retraitVuId,
+    this.bonVoyageId,
     required this.chargeA,
     this.abonne = false,
     this.dernierSigne,
@@ -51,12 +66,25 @@ class ChauffeurAccueil {
   /// My line's queue, head first (empty when I am in no queue).
   final List<FileEntree> file;
 
-  /// Expiry of each reservation of my passage not scanned yet, soonest
-  /// first (C4).
-  final List<DateTime> reservationsAScanner;
+  /// Active reservations of my passage while at the head (C4 / C6): not
+  /// scanned yet first, soonest expiry first.
+  final List<ReservationPassage> reservations;
 
   /// The RETIRE passage the chauffeur already acknowledged on C8.
   final String? retraitVuId;
+
+  /// The passage seen leaving (COMPLET → PARTI) in this session: shows
+  /// "Bon voyage" until closed.
+  final String? bonVoyageId;
+
+  /// Reservations not scanned yet, soonest expiry first.
+  List<ReservationPassage> get reservationsAScanner => [
+    for (final r in reservations)
+      if (!r.scannee) r,
+  ];
+
+  /// Reservations scanned at boarding.
+  int get reservationsScannees => reservations.where((r) => r.scannee).length;
 
   /// When the fetch that produced this snapshot started.
   final DateTime chargeA;
@@ -92,13 +120,17 @@ class ChauffeurAccueil {
     bool? abonne,
     DateTime? dernierSigne,
     String? retraitVuId,
+    Object? bonVoyageId = _garder,
   }) => ChauffeurAccueil(
     louage: louage,
     passage: passage,
     prenom: prenom,
     file: file,
-    reservationsAScanner: reservationsAScanner,
+    reservations: reservations,
     retraitVuId: retraitVuId ?? this.retraitVuId,
+    bonVoyageId: identical(bonVoyageId, _garder)
+        ? this.bonVoyageId
+        : bonVoyageId as String?,
     chargeA: chargeA,
     abonne: abonne ?? this.abonne,
     dernierSigne: dernierSigne ?? this.dernierSigne,
@@ -119,8 +151,11 @@ enum ChauffeurEcran {
   /// C4 — head of the queue, filling.
   remplissage,
 
-  /// C6 (Step 3e) — full, ready to leave.
+  /// C6 — full: ready to leave, or blocked by a reservation to scan.
   complet,
+
+  /// Just left (PARTI): "Bon voyage", then C1.
+  bonVoyage,
 
   /// C8 — just removed from the queue by an agent.
   retire,
@@ -135,6 +170,7 @@ ChauffeurEcran ecranPour(ChauffeurAccueil a, {DateTime? now}) {
     EtatPassage.enAttente => ChauffeurEcran.enAttente,
     EtatPassage.enRemplissage => ChauffeurEcran.remplissage,
     EtatPassage.complet => ChauffeurEcran.complet,
+    EtatPassage.parti when p.id == a.bonVoyageId => ChauffeurEcran.bonVoyage,
     // Left by himself: straight back to C1 (C8 is for an agent's removal).
     EtatPassage.parti || EtatPassage.quitte => ChauffeurEcran.horsFile,
     EtatPassage.retire
@@ -167,6 +203,7 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
   Future<void>? _enCours;
   bool _encore = false;
   bool _alertePreparee = false;
+  String? _bonVoyageId;
 
   @override
   Future<ChauffeurAccueil> build() async {
@@ -178,6 +215,7 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
     _abonne = false;
     _enCours = null;
     _encore = false;
+    _bonVoyageId = null;
     ref.listen(isOnlineProvider, (previous, next) {
       if (previous?.value == false && next.value == true) {
         unawaited(rafraichir());
@@ -201,6 +239,14 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
     return run.whenComplete(() => _enCours = null);
   }
 
+  /// "Bon voyage" closed (button or timeout): back to C1.
+  void fermerBonVoyage() {
+    _bonVoyageId = null;
+    if (state.value case final v?) {
+      state = AsyncData(v.copyWith(bonVoyageId: null));
+    }
+  }
+
   /// C8 acknowledged: back to C1 (remembered across restarts).
   Future<void> marquerRetraitVu() async {
     final id = state.value?.passage?.id;
@@ -220,8 +266,13 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
         final avant = state.value;
         _dernierSigne = DateTime.now();
         _ecouter(data);
+        if (_vientDePartir(avant, data)) _bonVoyageId = data.passage!.id;
         state = AsyncData(
-          data.copyWith(abonne: _abonne, dernierSigne: _dernierSigne),
+          data.copyWith(
+            abonne: _abonne,
+            dernierSigne: _dernierSigne,
+            bonVoyageId: _bonVoyageId,
+          ),
         );
         _apresChargement(avant, data);
       } on FileAttenteException catch (e, st) {
@@ -249,22 +300,22 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
     final prenom = first[0] as String?;
     final passage = first[1] as Passage?;
     var file = const <FileEntree>[];
-    var reservations = const <DateTime>[];
+    var reservations = const <ReservationPassage>[];
     if (passage != null && EtatPassage.actifs.contains(passage.etat)) {
       final enTete = passage.etat != EtatPassage.enAttente;
       final second = await Future.wait<Object?>([
         repo.fileDeLigne(passage.ligneId),
-        if (enTete) repo.reservationsAScanner(passage.id),
+        if (enTete) repo.reservationsDuPassage(passage.id),
       ]);
       file = second[0] as List<FileEntree>;
-      if (enTete) reservations = second[1] as List<DateTime>;
+      if (enTete) reservations = second[1] as List<ReservationPassage>;
     }
     return ChauffeurAccueil(
       louage: louage,
       passage: passage,
       prenom: prenom,
       file: file,
-      reservationsAScanner: reservations,
+      reservations: reservations,
       retraitVuId: retraitVuId,
       chargeA: debut,
     );
@@ -325,6 +376,18 @@ class ChauffeurAccueilNotifier extends AsyncNotifier<ChauffeurAccueil> {
         v.copyWith(abonne: _abonne, dernierSigne: _dernierSigne),
       );
     }
+  }
+
+  /// My passage went from the head of the queue to PARTI between two
+  /// snapshots (my own confirmation, or the agent's authorisation).
+  static bool _vientDePartir(ChauffeurAccueil? avant, ChauffeurAccueil apres) {
+    final q = avant?.passage;
+    final p = apres.passage;
+    return q != null &&
+        p != null &&
+        q.id == p.id &&
+        EtatPassage.actifs.contains(q.etat) &&
+        p.etat == EtatPassage.parti;
   }
 
   void _apresChargement(ChauffeurAccueil? avant, ChauffeurAccueil apres) {
@@ -452,3 +515,51 @@ final placesControllerProvider =
     NotifierProvider.autoDispose<PlacesController, PlacesState>(
       PlacesController.new,
     );
+
+/// C6 blocked by a `RESERVATION_EN_ATTENTE` refusal that the last snapshot
+/// did not show yet (the reservation was made after it was fetched).
+@immutable
+class DepartRefuse {
+  const DepartRefuse({required this.expiration, required this.a});
+
+  /// When the pending reservation expires (error DETAIL), if known.
+  final DateTime? expiration;
+
+  /// When the refusal came back.
+  final DateTime a;
+}
+
+/// Holds the last [DepartRefuse] until a fresher snapshot replaces it.
+class DepartRefuseNotifier extends Notifier<DepartRefuse?> {
+  @override
+  DepartRefuse? build() => null;
+
+  void refuse(DateTime? expiration) =>
+      state = DepartRefuse(expiration: expiration, a: DateTime.now());
+}
+
+final departRefuseProvider =
+    NotifierProvider.autoDispose<DepartRefuseNotifier, DepartRefuse?>(
+      DepartRefuseNotifier.new,
+    );
+
+/// C6 shows its blocked state: a reservation of the snapshot is not scanned
+/// yet, or `confirmer_depart` refused after the snapshot was fetched.
+bool departBloque(ChauffeurAccueil a, DepartRefuse? refus) =>
+    a.reservationsAScanner.isNotEmpty ||
+    (refus != null && a.chargeA.isBefore(refus.a));
+
+/// Whole minutes left before [expiration], rounded down (0 = "less than a
+/// minute"), never negative.
+int minutesRestantes(DateTime expiration, DateTime now) {
+  final s = expiration.difference(now).inSeconds;
+  return s <= 0 ? 0 : (s / 60).floor();
+}
+
+/// C7 — my departures since local midnight, latest first.
+final mesDepartsProvider = FutureProvider.autoDispose<List<Depart>>((ref) {
+  final now = DateTime.now();
+  return ref
+      .read(chauffeurRepositoryProvider)
+      .mesDeparts(DateTime(now.year, now.month, now.day));
+}, retry: (_, _) => null);

@@ -1,9 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/network/connectivity.dart';
-import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ll_banner.dart';
 import '../../../core/widgets/ll_button.dart';
@@ -99,7 +97,7 @@ class RemplissageView extends ConsumerWidget {
                     child: Text(
                       l10n.reservationsToScan(
                         reservations.length,
-                        reservations.first.toLocal(),
+                        reservations.first.expiration.toLocal(),
                       ),
                       style: LLText.bodyLg.copyWith(color: c.ink),
                     ),
@@ -114,7 +112,7 @@ class RemplissageView extends ConsumerWidget {
               icon: Icons.qr_code_scanner,
               label: l10n.scanReservation,
               onPressed: online
-                  ? () => context.push(AppRoutes.chauffeurScanReservation)
+                  ? () => ouvrirScanReservation(context, ref)
                   : null,
             ),
           ],

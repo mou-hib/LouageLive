@@ -12,8 +12,9 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/profile_error_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/chauffeur/presentation/c7_mes_departs_screen.dart';
 import '../../features/chauffeur/presentation/chauffeur_home_screen.dart';
-import '../../features/chauffeur/presentation/chauffeur_placeholder_screen.dart';
+import '../../features/chauffeur/presentation/scan_reservation_screen.dart';
 import '../../features/chauffeur/presentation/scanner_screen.dart';
 import '../../features/voyageur/presentation/confirmer_screen.dart';
 import '../../features/voyageur/presentation/departs_screen.dart';
@@ -36,7 +37,7 @@ abstract final class AppRoutes {
   static const changePassword = '/changer-mdp';
   static const chauffeurScanner = '/chauffeur/scanner';
 
-  /// Placeholders: C1 "Mes départs", C4 "Scanner une réservation" (Step 3e).
+  /// C7 "Mes départs" (from C1), C5 "Scanner une réservation" (from C4 / C6).
   static const chauffeurDeparts = '/chauffeur/departs';
   static const chauffeurScanReservation = '/chauffeur/scanner-reservation';
 
@@ -219,14 +220,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'departs',
-            builder: (context, state) =>
-                ChauffeurPlaceholderScreen(title: (l10n) => l10n.myDepartures),
+            builder: (context, state) => const MesDepartsScreen(),
           ),
           GoRoute(
             path: 'scanner-reservation',
-            builder: (context, state) => ChauffeurPlaceholderScreen(
-              title: (l10n) => l10n.scanReservation,
-            ),
+            builder: (context, state) => const ScanReservationScreen(),
           ),
         ],
       ),

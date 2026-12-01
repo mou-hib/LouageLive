@@ -1,4 +1,3 @@
-import 'package:app_settings/app_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +16,7 @@ import '../data/station.dart';
 import '../logic/chauffeur_providers.dart';
 import 'file_error_message.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/scan_camera.dart';
 
 enum _Etape { scan, chargement, lignes, erreur }
 
@@ -151,52 +151,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         fit: StackFit.expand,
         children: [
           // Kept mounted: the camera is stopped/started, not rebuilt.
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final window = Rect.fromCenter(
-                center: constraints.biggest.center(Offset.zero),
-                width: LLSize.scanFrame,
-                height: LLSize.scanFrame,
-              );
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  MobileScanner(
-                    controller: _camera,
-                    scanWindow: window,
-                    onDetect: _onDetect,
-                    errorBuilder: (context, error) => _CameraError(
-                      error: error,
-                      onRetry: () => _camera.start(),
-                    ),
-                  ),
-                  ScanWindowOverlay(
-                    controller: _camera,
-                    scanWindow: window,
-                    borderColor: LLColors.onCamera,
-                    borderWidth: LLSize.scanFrameBorder,
-                    borderRadius: BorderRadius.circular(LLRadius.lg),
-                    color: LLColors.cameraScrim,
-                  ),
-                  if (_etape == _Etape.scan)
-                    PositionedDirectional(
-                      start: 0,
-                      end: 0,
-                      top: window.bottom + LLSpace.s24,
-                      child: const _Hint(),
-                    ),
-                  if (_etape == _Etape.chargement)
-                    Positioned.fromRect(
-                      rect: window,
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: LLColors.onCamera,
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            },
+          ScanCamera(
+            controller: _camera,
+            onDetect: _onDetect,
+            hint: _etape == _Etape.scan ? l10n.scannerHint : null,
+            busy: _etape == _Etape.chargement,
           ),
           if (_etape == _Etape.lignes && station != null)
             Align(
@@ -210,13 +169,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _RoundButton(
+                  CameraRoundButton(
                     icon: Icons.close,
                     tooltip: l10n.close,
                     onPressed: () => context.pop(),
                   ),
                   const Spacer(),
-                  if (_etape == _Etape.scan) _TorchButton(camera: _camera),
+                  if (_etape == _Etape.scan) CameraTorchButton(camera: _camera),
                 ],
               ),
             ),
@@ -558,113 +517,6 @@ class _CodeDialogState extends State<_CodeDialog> {
         ),
         FilledButton(onPressed: _submit, child: Text(l10n.validate)),
       ],
-    );
-  }
-}
-
-/// Round translucent icon button over the camera.
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tooltip,
-    onPressed: onPressed,
-    icon: Icon(icon),
-    style: IconButton.styleFrom(
-      fixedSize: const Size.square(LLSize.roundButton),
-      backgroundColor: LLColors.cameraButton,
-      foregroundColor: LLColors.onCamera,
-      shape: const CircleBorder(),
-    ),
-  );
-}
-
-class _TorchButton extends StatelessWidget {
-  const _TorchButton({required this.camera});
-
-  final MobileScannerController camera;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return ValueListenableBuilder<MobileScannerState>(
-      valueListenable: camera,
-      builder: (context, state, _) {
-        if (state.torchState == TorchState.unavailable) {
-          return const SizedBox.shrink();
-        }
-        final on = state.torchState == TorchState.on;
-        return _RoundButton(
-          icon: on ? Icons.flash_off : Icons.flash_on,
-          tooltip: on ? l10n.torchOff : l10n.torchOn,
-          onPressed: camera.toggleTorch,
-        );
-      },
-    );
-  }
-}
-
-class _Hint extends StatelessWidget {
-  const _Hint();
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.symmetric(horizontal: LLSpace.s24),
-    child: Text(
-      AppLocalizations.of(context).scannerHint,
-      textAlign: TextAlign.center,
-      style: LLText.bodyLg.copyWith(color: LLColors.onCamera),
-    ),
-  );
-}
-
-class _CameraError extends StatelessWidget {
-  const _CameraError({required this.error, required this.onRetry});
-
-  final MobileScannerException error;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
-    return Material(
-      color: LLColors.of(context).surface,
-      child: CenteredMessage(
-        icon: denied ? Icons.no_photography_outlined : Icons.error_outline,
-        tone: StatusTone.error,
-        text: denied ? l10n.cameraPermissionDenied : l10n.cameraUnavailable,
-        action: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (denied) ...[
-              LLButton(
-                driver: true,
-                icon: Icons.settings,
-                label: l10n.openSettings,
-                onPressed: () => AppSettings.openAppSettings(),
-              ),
-              const SizedBox(height: LLSpace.s8),
-            ],
-            LLButton(
-              driver: true,
-              variant: LLButtonVariant.outline,
-              icon: Icons.refresh,
-              label: l10n.retry,
-              onPressed: onRetry,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

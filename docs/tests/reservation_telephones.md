@@ -64,10 +64,10 @@ Ne pas oublier : `update public.parametres set duree_expiration_reservation_min 
 
 ## 6. Scan par le chauffeur (CONFIRMEE → bannière → B7)
 
-Le bouton « Scanner une réservation » du chauffeur arrive à l'étape 3e.
-En attendant, simuler le scan **en tant que chauffeur1** dans le SQL Editor
-(remplacer le code par celui de la réservation, visible dans la table
-`reservations`) :
+Depuis l'étape 3e, scanner avec le bouton « Scanner une réservation » du
+chauffeur (voir `scan_depart_telephones.md`). Sans 2e téléphone, simuler le
+scan **en tant que chauffeur1** dans le SQL Editor (remplacer le code par
+celui de la réservation, visible dans la table `reservations`) :
 
 ```sql
 begin;

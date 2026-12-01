@@ -27,6 +27,11 @@ String fileErrorMessage(
   FileError.reservationImpossible => l10n.fileErrReservationImpossible,
   FileError.reservationIntrouvable => l10n.fileErrReservationIntrouvable,
   FileError.annulationImpossible => l10n.fileErrAnnulationImpossible,
+  FileError.qrReservationInvalide => l10n.fileErrQrReservationInvalide,
+  FileError.reservationAutreLouage => l10n.fileErrReservationAutreLouage,
+  FileError.reservationDejaScannee => l10n.fileErrReservationDejaScannee,
+  FileError.reservationExpiree => l10n.fileErrReservationExpiree,
+  FileError.reservationAnnulee => l10n.fileErrReservationAnnulee,
   FileError.reseau => l10n.loginNetworkError,
   FileError.inconnue => l10n.genericError,
 };
